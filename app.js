@@ -133,15 +133,15 @@ f.addEventListener("submit",function(e){e.preventDefault();var bad=null;f.queryS
 document.getElementById("again").onclick=function(){f.reset();th.hidden=true;f.hidden=false}})();
 if(CONFIG.email){var ml=document.getElementById("mail");ml.href="mailto:"+CONFIG.email;ml.textContent=CONFIG.email;document.getElementById("mailrow").hidden=false}
 var PLANS=[
-{c:"starter",pr:500,n:["ستارتر","Starter"],i:[["نقطة البيع والفواتير","الطاولات وقائمة QR","تقارير أساسية","فرع واحد"],["Cashier and receipts","Tables and QR menu","Basic reports","One branch"]]},
-{c:"pro",pr:900,pop:1,n:["برو","Pro"],i:[["كل مزايا ستارتر","شاشتا المطبخ والبار","المخزون والوصفات","الحجوزات وطلبات التوصيل","العروض والولاء"],["Everything in Starter","Kitchen and bar screens","Stock and recipes","Reservations and delivery orders","Offers and loyalty"]]},
-{c:"business",pr:1500,n:["بزنس","Business"],i:[["كل مزايا برو","فروع متعددة","مساعدة Aria","دعم بأولوية","إعداد وتدريب"],["Everything in Pro","Multiple branches","Aria assistant","Priority support","Setup and training"]]},
-{n:["نسبة من المبيعات","Share of sales"],i:[["بدون اشتراك ثابت","تدفع نسبة من مبيعاتك عبر النظام","كل مزايا برو","مناسبة للأماكن الجديدة"],["No fixed subscription","Pay a share of sales made through the system","Everything in Pro","Good for new venues"]]}];
+{c:"starter",pr:699,n:["ستارتر","Starter"],i:[["نقطة البيع والفواتير","الطاولات وقائمة QR","تقارير أساسية","فرع واحد"],["Cashier and receipts","Tables and QR menu","Basic reports","One branch"]]},
+{c:"pro",pr:1199,pop:1,n:["برو","Pro"],i:[["كل مزايا ستارتر","شاشتا المطبخ والبار","المخزون والوصفات","الحجوزات وطلبات التوصيل","العروض والولاء"],["Everything in Starter","Kitchen and bar screens","Stock and recipes","Reservations and delivery orders","Offers and loyalty"]]},
+{c:"business",pr:1999,n:["بزنس","Business"],i:[["كل مزايا برو","فروع متعددة","مساعدة Aria","دعم بأولوية","إعداد وتدريب"],["Everything in Pro","Multiple branches","Aria assistant","Priority support","Setup and training"]]},
+{c:"share",n:["نسبة من المبيعات","Share of sales"],i:[["بدون اشتراك ثابت","تدفع نسبة من مبيعاتك عبر النظام","كل مزايا برو","مناسبة للأماكن الجديدة"],["No fixed subscription","Pay a share of sales made through the system","Everything in Pro","Good for new venues"]]}];
 function renderPlans(){var en=document.documentElement.lang=="en",k=en?1:0,ps=document.getElementById("plans");ps.innerHTML="";
 PLANS.forEach(function(p){var d=document.createElement("article");d.className="plan in"+(p.pop?" pop":"");
 var price=p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b> "+(en?"EGP / month":"ج / شهر")+"</p>":"";
 d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr?(en?"Subscribe":"اشترك الآن"):(en?"Ask for details":"اسأل عن التفاصيل"))+"</a>";
-if(p.pr){d.querySelector(".ask").addEventListener("click",function(e){var sel=document.getElementById("aq-plan");if(sel){e.preventDefault();sel.value=p.c;document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})}})}
+if(p.c){d.querySelector(".ask").addEventListener("click",function(e){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c})){e.preventDefault();sel.value=p.c;document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})}})}
 ps.appendChild(d)})}
 renderPlans();var _s2=setLang;setLang=function(l){_s2(l);renderPlans()};
 document.getElementById("pricing").hidden=false;document.getElementById("npr").hidden=false;
