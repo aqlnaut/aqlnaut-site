@@ -142,7 +142,7 @@ PLANS.forEach(function(p){var d=document.createElement("article");d.className="p
 var price=p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b> "+(en?"EGP / month":"ج / شهر")+"</p>":"";
 d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr?(en?"Subscribe":"اشترك الآن"):(en?"Ask for details":"اسأل عن التفاصيل"))+"</a>";
 if(p.c){d.querySelector(".ask").addEventListener("click",function(e){
- var go=function(){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c}))sel.value=p.c;document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})};
+ var go=function(){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c}))sel.value=p.c,sel.dispatchEvent(new Event("change"));document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})};
  if(!window.AQ_SIGNUP_API)return;e.preventDefault();window.AQ_PENDING_PLAN=p.c;
  if(document.getElementById("aq-form")){go();return}
  /* the form is still loading: go there, and if it never appears (signup closed) fall back to WhatsApp */
