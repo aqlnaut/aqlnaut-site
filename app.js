@@ -143,6 +143,8 @@ var price=p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b>
 d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr?(en?"Subscribe":"اشترك الآن"):(en?"Ask for details":"اسأل عن التفاصيل"))+"</a>";
 if(p.c){d.querySelector(".ask").addEventListener("click",function(e){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c})){e.preventDefault();sel.value=p.c;document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})}})}
 ps.appendChild(d)})}
+function syncPrices(){(window.AQ_LIVE_PLANS||[]).forEach(function(lp){PLANS.forEach(function(p){if(p.c===lp.code&&lp.price_cents>0)p.pr=lp.price_cents/100})});renderPlans()}
+window.addEventListener("aq-plans",syncPrices);if(window.AQ_LIVE_PLANS)syncPrices();
 renderPlans();var _s2=setLang;setLang=function(l){_s2(l);renderPlans()};
 document.getElementById("pricing").hidden=false;document.getElementById("npr").hidden=false;
 
