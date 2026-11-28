@@ -1,5 +1,5 @@
 // Set before publishing: WhatsApp number (digits, intl format) and Facebook page URL
-var CONFIG={whatsapp:"201500630506",facebook:"https://www.facebook.com/profile.php?id=61596987721212",email:"aqlnaut@gmail.com",social:{facebook:"",instagram:"",tiktok:""},plans:[]};
+window.AQ_WA="201500630506";var CONFIG={whatsapp:"201500630506",facebook:"https://www.facebook.com/profile.php?id=61596987721212",email:"aqlnaut@gmail.com",social:{facebook:"",instagram:"",tiktok:""},plans:[]};
 var T={en:{n_features:"Features",
   n_screens:"Screens",
   n_how:"How it works",
@@ -141,7 +141,13 @@ function renderPlans(){var en=document.documentElement.lang=="en",k=en?1:0,ps=do
 PLANS.forEach(function(p){var d=document.createElement("article");d.className="plan in"+(p.pop?" pop":"");
 var price=p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b> "+(en?"EGP / month":"ج / شهر")+"</p>":"";
 d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr?(en?"Subscribe":"اشترك الآن"):(en?"Ask for details":"اسأل عن التفاصيل"))+"</a>";
-if(p.c){d.querySelector(".ask").addEventListener("click",function(e){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c})){e.preventDefault();sel.value=p.c;document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})}})}
+if(p.c){d.querySelector(".ask").addEventListener("click",function(e){
+ var go=function(){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c}))sel.value=p.c;document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})};
+ if(!window.AQ_SIGNUP_API)return;e.preventDefault();window.AQ_PENDING_PLAN=p.c;
+ if(document.getElementById("aq-form")){go();return}
+ /* the form is still loading: go there, and if it never appears (signup closed) fall back to WhatsApp */
+ document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"});var href=d.querySelector(".ask").href;
+ setTimeout(function(){if(document.getElementById("aq-form"))go();else location.href=href},2500)})}
 ps.appendChild(d)})}
 function syncPrices(){(window.AQ_LIVE_PLANS||[]).forEach(function(lp){PLANS.forEach(function(p){if(p.c===lp.code&&lp.price_cents>0)p.pr=lp.price_cents/100})});renderPlans()}
 window.addEventListener("aq-plans",syncPrices);if(window.AQ_LIVE_PLANS)syncPrices();
