@@ -1,4 +1,4 @@
-/* AQLNAUT site: subscription form (v38). Drop-in, no framework.
+/* AQLNAUT site: one signup form (v40: packages, share of sales, or trial). Drop-in, no framework.
    1) Put <div id="aq-signup"></div> where the form should appear.
    2) Set window.AQ_SIGNUP_API = "https://your-server" BEFORE loading this file.
       Left empty, nothing is shown (safe default: the site stays as it is).
@@ -11,20 +11,24 @@
 
   if (!document.getElementById("aq-signup-css")) {
     var st = document.createElement("style"); st.id = "aq-signup-css";
-    st.textContent = "#aq-signup{max-width:720px;margin:48px auto 0;padding:0 16px;text-align:start}" +
-      "#aq-signup h2{margin:0 0 6px;font-size:1.6rem;text-align:center}" +
-      "#aq-signup .aq-sub{margin:0 0 20px;text-align:center;opacity:.7}" +
-      "#aq-signup .aq-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 24px}" +
-      "#aq-signup .aq-price{padding:16px;border:1px solid rgba(0,0,0,.12);border-radius:16px;background:#fff;text-align:center}" +
-      "#aq-signup .aq-price b{display:block;font-size:1.7rem;margin-top:4px;color:#ff5e00}" +
-      "#aq-signup form{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:26px;border:1px solid rgba(0,0,0,.12);border-radius:22px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.06)}" +
-      "#aq-signup label{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600}" +
-      "#aq-signup input,#aq-signup select{width:100%;box-sizing:border-box;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.18);font:inherit;background:#fff;color:inherit}" +
-      "#aq-signup input:focus,#aq-signup select:focus{outline:none;border-color:#ff8a2b;box-shadow:0 0 0 3px rgba(255,138,43,.22)}" +
-      "#aq-signup button{grid-column:1/-1;padding:14px;border:0;border-radius:999px;font:inherit;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#ff8a2b,#ff5e00);box-shadow:0 10px 30px rgba(255,106,0,.3)}" +
+    st.textContent = "#aq-signup{max-width:720px;margin:56px auto 0;padding:0 4px;text-align:start;color:#fff}" +
+      "#aq-signup h2{margin:0 0 6px;font-size:1.7rem;text-align:center;color:#fff}" +
+      "#aq-signup .aq-sub{margin:0 0 22px;text-align:center;color:#a8a39a}" +
+      "#aq-signup form,#aq-signup #aq-done{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0f0f11;box-shadow:0 12px 50px rgba(0,0,0,.5)}" +
+      "#aq-signup label{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;color:#e9e6e0}" +
+      "#aq-signup .aq-full{grid-column:1/-1}" +
+      "#aq-signup input,#aq-signup select,#aq-signup textarea{width:100%;box-sizing:border-box;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);font:inherit;background:#1a1a1d;color:#fff;color-scheme:dark}" +
+      "#aq-signup textarea{resize:vertical;min-height:70px}" +
+      "#aq-signup input:focus,#aq-signup select:focus,#aq-signup textarea:focus{outline:none;border-color:#ff8a2b;box-shadow:0 0 0 3px rgba(255,138,43,.28)}" +
+      "#aq-signup button{grid-column:1/-1;padding:14px;border:0;border-radius:999px;font:inherit;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,#ff8a2b,#ff5e00);box-shadow:0 10px 30px rgba(255,106,0,.35)}" +
       "#aq-signup button:disabled{opacity:.6;cursor:wait}" +
-      "#aq-signup #aq-msg{grid-column:1/-1;margin:0;color:#c0392b;min-height:0}" +
-      "#aq-signup #aq-done{padding:28px;border:1px solid rgba(0,0,0,.12);border-radius:22px;background:#fff;text-align:center}" +
+      "#aq-signup #aq-msg{grid-column:1/-1;margin:0;color:#ff7b6b;min-height:0}" +
+      "#aq-signup #aq-hint{grid-column:1/-1;margin:0;font-size:.85rem;color:#ffb35c}" +
+      "#aq-signup #aq-done{display:block;text-align:center}#aq-signup #aq-done p{color:#d8d4cc}" +
+      "#pricing.aq-dark{background:#000;color:#fff}#pricing.aq-dark .note{color:#8c877e}" +
+      "#pricing.aq-dark .plan{background:#0f0f11;border-color:rgba(255,255,255,.12);color:#fff}" +
+      "#pricing.aq-dark .plan.pop{border-color:#ff7a1a;box-shadow:0 20px 60px rgba(255,122,26,.25)}" +
+      "#pricing.aq-dark .plan .ask{color:#fff;border-color:rgba(255,255,255,.3)}" +
       "@media(max-width:600px){#aq-signup form{grid-template-columns:1fr;padding:18px}}";
     document.head.appendChild(st);
   }
@@ -40,38 +44,94 @@
     if (!info.open || !info.plans || !info.plans.length) return;
     root.innerHTML = "";
     root.setAttribute("dir", "rtl");
-    var title = el("h2", { text: "اشترك في AQLNAUT DINE" });
-    var sub = el("p", { "class": "aq-sub", text: "سجّل بياناتك، حوّل قيمة الباقة، ونفتحلك حسابك أول ما التحويل يوصل." });
-    var prices = el("div", { "class": "aq-prices" }, info.plans.map(function (p) {
-      return el("div", { "class": "aq-price" }, [el("span", { text: p.name_ar || p.name_en }),
-        el("b", { text: money(p.price_cents) + " ج" }), el("span", { text: "في الشهر", style: "font-size:.8rem;opacity:.65" })]);
-    }));
+    var pr = document.getElementById("pricing"); if (pr) pr.classList.add("aq-dark");
+    document.body.classList.add("aq-has-form");
+    [].forEach.call(document.querySelectorAll('a[href="#contact"].btn'), function (a) { a.setAttribute("href", "#aq-signup"); });
+    var title = el("h2", { text: "ابدأ مع AQLNAUT DINE" });
+    var sub = el("p", { "class": "aq-sub", text: "اختار باقة، أو النسبة من المبيعات، أو اطلب تجربة بس. سجّل بياناتك وهنتواصل معاك." });
     var form = el("form", { id: "aq-form", novalidate: "novalidate" });
-    var field = function (name, label, type, req) {
+    /* modes: p = a priced package, s = share of sales, t = trial. req: modes where it is required. */
+    var rows = [];
+    var reg = function (lab, ctl, modes, req) { lab.setAttribute("data-modes", modes); lab._ctl = ctl; lab._req = req || ""; rows.push(lab); return lab; };
+    var field = function (name, label, type, modes, req) {
       var i = el("input", { name: name, type: type || "text", id: "aq-" + name, autocomplete: "off" });
-      if (req) i.required = true;
-      return el("label", { "for": "aq-" + name }, [el("span", { text: label }), i]);
+      return reg(el("label", { "for": "aq-" + name }, [el("span", { text: label }), i]), i, modes, req);
+    };
+    var choice = function (name, label, opts, modes) {
+      var c = el("select", { name: name, id: "aq-" + name });
+      opts.forEach(function (o) { c.appendChild(el("option", { value: o, text: o })); });
+      return reg(el("label", { "for": "aq-" + name }, [el("span", { text: label }), c]), c, modes, "");
+    };
+    var modeOf = function (v) { return v === "trial" ? "t" : v === "share" ? "s" : "p"; };
+    var applyMode = function (v) {
+      var m = modeOf(v);
+      rows.forEach(function (l) {
+        var on = l.getAttribute("data-modes").indexOf(m) > -1;
+        l.hidden = !on; l.style.display = on ? "" : "none";
+        l._ctl.disabled = !on;
+        l._on = on;
+      });
     };
     var sel = el("select", { name: "plan_code", id: "aq-plan", required: "required" });
     info.plans.forEach(function (p) {
       var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + money(p.price_cents) + " ج/شهر" });
       sel.appendChild(o);
     });
+    /* share / trial only when the server says it understands them (v40+), so an older server never gets a choice it would refuse */
+    if (info.inquiry) {
+      sel.appendChild(el("option", { value: "share", text: "نسبة من المبيعات (بدون اشتراك ثابت)" }));
+      sel.appendChild(el("option", { value: "trial", text: "عايز تجربة بس (بدون دفع)" }));
+    }
+    var hint = el("p", { id: "aq-hint" });
+    var setHint = function () {
+      var v = sel.value;
+      applyMode(v);
+      if (v === "trial") hint.textContent = "مفيش دفع دلوقتي. هنتواصل معاك نجهزلك تجربة.";
+      else if (v === "share") hint.textContent = "مفيش اشتراك ثابت. هنكلمك نشرحلك النسبة قبل أي حاجة.";
+      else {
+        var p = info.plans.filter(function (x) { return x.code === v; })[0];
+        hint.textContent = p ? "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل." : "";
+      }
+    };
+    sel.addEventListener("change", setHint);
     var pre = new URLSearchParams(location.search).get("plan");
     if (pre) sel.value = pre;
+    var noteIn = el("textarea", { name: "note", id: "aq-note", maxlength: "500", rows: "2" });
     var trap = el("div", { style: "position:absolute;left:-9999px;height:0;overflow:hidden", "aria-hidden": "true" },
       [el("label", {}, [el("span", { text: "Website" }), el("input", { name: "website", tabindex: "-1", autocomplete: "off" })])]);
     var msg = el("p", { id: "aq-msg", role: "alert" });
     var btn = el("button", { type: "submit", text: "ابعت الطلب" });
-    [field("restaurant_name", "اسم المطعم", "text", 1), field("owner_name", "اسمك", "text", 1),
-     field("email", "الإيميل", "email", 1), field("phone", "رقم التليفون", "tel", 1), field("city", "المدينة", "text", 0),
-     el("label", { "for": "aq-plan" }, [el("span", { text: "الباقة" }), sel]), trap, msg, btn
+    var fld = function (l, full) { if (full) l.className = "aq-full"; return l; };
+    [fld(reg(el("label", { "for": "aq-plan", "class": "aq-full" }, [el("span", { text: "اختيارك" }), sel]), sel, "pst", ""), 0), hint,
+     field("restaurant_name", "اسم المطعم / الكافيه", "text", "pst", "pst"),
+     field("owner_name", "اسمك", "text", "pst", "pst"),
+     field("phone", "رقم التليفون (واتساب لو أمكن)", "tel", "pst", "pst"),
+     field("email", "الإيميل", "email", "ps", "ps"),
+     field("email_t", "الإيميل (اختياري)", "email", "t", ""),
+     field("city", "المدينة / العنوان", "text", "pst", "pst"),
+     choice("x_type", "نوع النشاط", ["كافيه", "مطعم", "كافيه ومطعم", "حاجة تانية"], "st"),
+     choice("x_branches", "عدد الفروع", ["1", "2 - 3", "4 أو أكتر"], "pst"),
+     choice("x_sales", "المبيعات الشهرية التقريبية", ["أقل من ٥٠ ألف جنيه", "من ٥٠ لـ ١٥٠ ألف", "أكتر من ١٥٠ ألف"], "s"),
+     reg(el("label", { "for": "aq-note", "class": "aq-full" }, [el("span", { text: "ملاحظات (اختياري)" }), noteIn]), noteIn, "pst", ""),
+     trap, msg, btn
     ].forEach(function (c) { form.appendChild(c); });
-    root.appendChild(title); root.appendChild(sub); root.appendChild(form);
+    root.appendChild(title); root.appendChild(sub); root.appendChild(form); setHint();
 
+    /* replacing the form with a shorter message shrinks the page; without this the browser jumps to the top */
+    var keepView = function () { root.scrollIntoView({ behavior: "auto", block: "start" }); };
     form.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = ""; btn.disabled = true;
+      var m = modeOf(sel.value), bad = null;
+      rows.forEach(function (l) { if (!bad && l._on && l._req.indexOf(m) > -1 && !String(l._ctl.value || "").trim()) bad = l; });
+      if (bad) { msg.textContent = "املا الحقل ده: " + bad.firstChild.textContent; btn.disabled = false; bad._ctl.focus(); return; }
       var data = {}; new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+      if (data.email_t) { data.email = data.email_t; } delete data.email_t;
+      var extra = [];
+      if (data.x_type) extra.push("النشاط: " + data.x_type);
+      if (data.x_branches) extra.push("الفروع: " + data.x_branches);
+      if (data.x_sales) extra.push("المبيعات: " + data.x_sales);
+      delete data.x_type; delete data.x_branches; delete data.x_sales;
+      if (extra.length) data.note = (extra.join(" | ") + (data.note ? "\n" + data.note : "")).slice(0, 500);
       fetch(API + "/public/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
         .then(function (res) {
@@ -83,15 +143,24 @@
           }
           var pay = res.b.payment || info.payment || {};
           root.innerHTML = "";
+          if (res.b.kind === "inquiry") {
+            var tr = res.b.plan_code === "trial";
+            root.appendChild(el("div", { id: "aq-done" }, [
+              el("h2", { text: "وصلنا طلبك" }),
+              el("p", { text: tr ? "هنتواصل معاك قريب نجهزلك تجربة. مفيش أي دفع مطلوب." : "هنتواصل معاك قريب نشرحلك نظام النسبة من المبيعات." }),
+              el("p", { id: "aq-ref", dir: "ltr", text: res.b.ref_code, style: "font-size:1.6em;font-weight:700;text-align:center;color:#fff" })
+            ])); keepView();
+            return;
+          }
           var box = el("div", { id: "aq-done" }, [
             el("h2", { text: "وصلنا طلبك" }),
             el("p", { text: "حوّل " + money(res.b.amount_cents || 0) + " جنيه، واكتب الكود ده في التحويل:" }),
-            el("p", { id: "aq-ref", dir: "ltr", text: res.b.ref_code, style: "font-size:1.6em;font-weight:700;text-align:center" })
+            el("p", { id: "aq-ref", dir: "ltr", text: res.b.ref_code, style: "font-size:1.6em;font-weight:700;text-align:center;color:#fff" })
           ]);
           if (pay.instapay) box.appendChild(el("p", { text: "إنستا باي: " + pay.instapay }));
           if (pay.vodafone_cash) box.appendChild(el("p", { text: "فودافون كاش: " + pay.vodafone_cash }));
           box.appendChild(el("p", { text: "أول ما نتأكد إن التحويل وصل، هنبعتلك لينك تختار بيه الباسورد وتدخل." }));
-          root.appendChild(box);
+          root.appendChild(box); keepView();
         })
         .catch(function () { btn.disabled = false; msg.textContent = "مفيش اتصال. جرب تاني."; });
     });
