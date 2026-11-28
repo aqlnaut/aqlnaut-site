@@ -42,6 +42,9 @@
 
   fetch(API + "/public/signup/info").then(function (r) { return r.json(); }).then(function (info) {
     if (!info.open || !info.plans || !info.plans.length) return;
+    /* the server owns the real prices: let the cards on the page show the same numbers */
+    window.AQ_LIVE_PLANS = info.plans;
+    window.dispatchEvent(new CustomEvent("aq-plans"));
     root.innerHTML = "";
     root.setAttribute("dir", "rtl");
     var pr = document.getElementById("pricing"); if (pr) pr.classList.add("aq-dark");
