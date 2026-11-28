@@ -14,6 +14,7 @@
     st.textContent = "#aq-signup{max-width:720px;margin:56px auto 0;padding:0 4px;text-align:start;color:#fff}" +
       "#aq-signup h2{margin:0 0 6px;font-size:1.7rem;text-align:center;color:#fff}" +
       "#aq-signup .aq-sub{margin:0 0 22px;text-align:center;color:#a8a39a}" +
+      "body.aq-has-form .lead-wrap{display:none}" +
       "#aq-signup form,#aq-signup #aq-done{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:#0f0f11;box-shadow:0 12px 50px rgba(0,0,0,.5)}" +
       "#aq-signup label{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;color:#e9e6e0}" +
       "#aq-signup .aq-full{grid-column:1/-1}" +
@@ -40,11 +41,16 @@
   };
   var money = function (c) { return (c / 100).toLocaleString("ar-EG", { maximumFractionDigits: 2 }); };
 
-  fetch(API + "/public/signup/info").then(function (r) { return r.json(); }).then(function (info) {
+  /* if his server is switched off or unreachable the form still shows; it then sends the request through WhatsApp instead */
+  var OFFLINE = { open: true, inquiry: true, offline: true, plans: [
+    { code: "starter", name_ar: "ستارتر", name_en: "Starter", price_cents: 69900 },
+    { code: "pro", name_ar: "برو", name_en: "Pro", price_cents: 119900 },
+    { code: "business", name_ar: "بزنس", name_en: "Business", price_cents: 199900 }] };
+  fetch(API + "/public/signup/info").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); })
+    .catch(function () { return OFFLINE; }).then(function (info) {
     if (!info.open || !info.plans || !info.plans.length) return;
     /* the server owns the real prices: let the cards on the page show the same numbers */
-    window.AQ_LIVE_PLANS = info.plans;
-    window.dispatchEvent(new CustomEvent("aq-plans"));
+    if (!info.offline) { window.AQ_LIVE_PLANS = info.plans; window.dispatchEvent(new CustomEvent("aq-plans")); }
     root.innerHTML = "";
     root.setAttribute("dir", "rtl");
     var pr = document.getElementById("pricing"); if (pr) pr.classList.add("aq-dark");
@@ -80,8 +86,8 @@
       var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + money(p.price_cents) + " ج/شهر" });
       sel.appendChild(o);
     });
-    /* share / trial only when the server says it understands them (v40+), so an older server never gets a choice it would refuse */
-    if (info.inquiry) {
+    /* share and trial are always offered; an older server (no "inquiry") gets them through WhatsApp instead */
+    {
       sel.appendChild(el("option", { value: "share", text: "نسبة من المبيعات (بدون اشتراك ثابت)" }));
       sel.appendChild(el("option", { value: "trial", text: "عايز تجربة بس (بدون دفع)" }));
     }
@@ -91,6 +97,7 @@
       applyMode(v);
       if (v === "trial") hint.textContent = "مفيش دفع دلوقتي. هنتواصل معاك نجهزلك تجربة.";
       else if (v === "share") hint.textContent = "مفيش اشتراك ثابت. هنكلمك نشرحلك النسبة قبل أي حاجة.";
+      else if (info.offline) hint.textContent = "هنكلمك على واتساب ونبعتلك طريقة الدفع.";
       else {
         var p = info.plans.filter(function (x) { return x.code === v; })[0];
         hint.textContent = p ? "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل." : "";
@@ -98,6 +105,7 @@
     };
     sel.addEventListener("change", setHint);
     var pre = new URLSearchParams(location.search).get("plan");
+    if (window.AQ_PENDING_PLAN) pre = window.AQ_PENDING_PLAN;
     if (pre) sel.value = pre;
     var noteIn = el("textarea", { name: "note", id: "aq-note", maxlength: "500", rows: "2" });
     var trap = el("div", { style: "position:absolute;left:-9999px;height:0;overflow:hidden", "aria-hidden": "true" },
@@ -135,6 +143,18 @@
       if (data.x_sales) extra.push("المبيعات: " + data.x_sales);
       delete data.x_type; delete data.x_branches; delete data.x_sales;
       if (extra.length) data.note = (extra.join(" | ") + (data.note ? "\n" + data.note : "")).slice(0, 500);
+      var viaWA = info.offline || ((sel.value === "trial" || sel.value === "share") && !info.inquiry);
+      if (viaWA) {
+        var nm = sel.options[sel.selectedIndex].text;
+        var txt = "طلب اشتراك من الموقع\nالاختيار: " + nm + "\nالمطعم: " + (data.restaurant_name || "") + "\nالاسم: " + (data.owner_name || "") +
+          "\nالتليفون: " + (data.phone || "") + "\nالإيميل: " + (data.email || "-") + "\nالمدينة: " + (data.city || "") + (data.note ? "\n" + data.note : "");
+        var url = "https://wa.me/" + (window.AQ_WA || "201500630506") + "?text=" + encodeURIComponent(txt);
+        root.innerHTML = "";
+        var wb = el("a", { href: url, target: "_blank", rel: "noopener", text: "افتح واتساب وابعت الطلب", style: "display:inline-block;margin-top:10px;padding:14px 28px;border-radius:999px;background:linear-gradient(135deg,#ff8a2b,#ff5e00);color:#fff;font-weight:700;text-decoration:none" });
+        root.appendChild(el("div", { id: "aq-done" }, [el("h2", { text: "طلبك جاهز" }), el("p", { text: "اضغط الزر عشان تبعته لنا على واتساب، وهنرد عليك في أقرب وقت." }), wb]));
+        keepView(); try { window.open(url, "_blank"); } catch (e2) {}
+        return;
+      }
       fetch(API + "/public/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().then(function (b) { return { ok: r.ok, b: b }; }); })
         .then(function (res) {
