@@ -67,7 +67,7 @@
      field("email", "الإيميل", "email", 1), field("phone", "رقم التليفون", "tel", 1), field("city", "المدينة", "text", 0),
      el("label", { "for": "aq-plan" }, [el("span", { text: "الباقة" }), sel]), trap, msg, btn
     ].forEach(function (c) { form.appendChild(c); });
-    root.appendChild(title); root.appendChild(sub); root.appendChild(prices); root.appendChild(form);
+    root.appendChild(title); root.appendChild(sub); root.appendChild(form);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault(); msg.textContent = ""; btn.disabled = true;
