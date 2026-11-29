@@ -1,7 +1,16 @@
 {
-  "version": "v40k",
-  "notes_en": "Calmer colors, a solid QR menu top bar and docked cart bar, search that shrinks to a round icon, a welcome greeting after sign-in, and an avatar menu in the vendor panel.",
-  "notes_ar": "ألوان أهدى، شريط أقسام وسلة ثابتين بخلفية صلبة في المنيو، البحث بيصغر لأيقونة دايرة، ترحيب باسمك بعد الدخول، وقائمة الأفاتار في لوحة البائع.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40k/1-aqlnaut-dine-v40k.zip",
-  "sha256": "f171bbd6f4499a65e040861a8e68e66d1b8846fe31407bf6414ef00ab0f3f4f7"
+  "version": "v40l",
+  "notes_en": "Per-restaurant update control, several primary admins, and safe remote two-factor setup for new admins.",
+  "notes_ar": "تحكم في التحديثات لكل مطعم، أكتر من أدمن أساسي، وإعداد آمن للمصادقة بخطوتين عن بعد للأدمنز الجداد.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40l/1-aqlnaut-dine-v40l.zip",
+  "sha256": "345ebed3f5f75777767bbcf7b8edcd6797eba3f4b3be8435eea954a1ebb6baa2",
+  "versions": {
+    "v40k": {
+      "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40k/1-aqlnaut-dine-v40k.zip",
+      "sha256": "f171bbd6f4499a65e040861a8e68e66d1b8846fe31407bf6414ef00ab0f3f4f7",
+      "notes_en": "Calmer colors, a solid QR menu top bar and docked cart bar, search that shrinks to a round icon, a welcome greeting after sign-in, and an avatar menu in the vendor panel.",
+      "notes_ar": "ألوان أهدى، شريط أقسام وسلة ثابتين بخلفية صلبة في المنيو، البحث بيصغر لأيقونة دايرة، ترحيب باسمك بعد الدخول، وقائمة الأفاتار في لوحة البائع."
+    }
+  },
+  "restaurants": {}
 }
