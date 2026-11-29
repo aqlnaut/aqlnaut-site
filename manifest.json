@@ -1,7 +1,7 @@
 {
-  "version": "v40j",
-  "notes_en": "Vendor profile and admin accounts (the primary admin cannot be deleted), fix for the stuck restart notice, and one-click restart after an update.",
-  "notes_ar": "صفحة ملف الأدمن وحسابات الأدمنز (الحساب الأساسي مينفعش يتمسح)، وإصلاح علامة إعادة التشغيل اللي كانت بتفضل ظاهرة، وإعادة تشغيل بضغطة واحدة بعد التحديث.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40j/1-aqlnaut-dine-v40j.zip",
-  "sha256": "fac4c1d61ba6fa00c56692b44835fe489639aad862fc517a00b5108efb1b5a33"
+  "version": "v40k",
+  "notes_en": "Calmer colors, a solid QR menu top bar and docked cart bar, search that shrinks to a round icon, a welcome greeting after sign-in, and an avatar menu in the vendor panel.",
+  "notes_ar": "ألوان أهدى، شريط أقسام وسلة ثابتين بخلفية صلبة في المنيو، البحث بيصغر لأيقونة دايرة، ترحيب باسمك بعد الدخول، وقائمة الأفاتار في لوحة البائع.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40k/1-aqlnaut-dine-v40k.zip",
+  "sha256": "f171bbd6f4499a65e040861a8e68e66d1b8846fe31407bf6414ef00ab0f3f4f7"
 }
