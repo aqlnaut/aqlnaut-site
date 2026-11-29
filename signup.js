@@ -86,7 +86,7 @@
     var sel = el("select", { name: "plan_code", id: "aq-plan", required: "required" });
     info.plans.forEach(function (p) {
       var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + (p.price_cents === 0 ? "مجاني" : p.price_cents == null ? "اسأل عن السعر" : money(p.price_cents) + " ج/شهر") });
-      sel.appendChild(o);
+      o._p = p; sel.appendChild(o);
     });
     /* share and trial are always offered; an older server (no "inquiry") gets them through WhatsApp instead */
     {
@@ -96,7 +96,16 @@
     var per = el("select", { name: "billing_period", id: "aq-period" }, [el("option", { value: "monthly", text: "شهري" }), el("option", { value: "yearly", text: "سنوي (بسعر أقل)" })]);
     var perL = el("label", { "for": "aq-period", "class": "aq-full" }, [el("span", { text: "نظام الدفع" }), per]);
     var yearlyOf = function (v) { var p = info.plans.filter(function (x) { return x.code === v; })[0]; return p && p.price_yearly_cents > 0 ? p : null; };
+    var relabel = function () {
+      var yr = window.AQ_PERIOD === "y";
+      [].forEach.call(sel.options, function (o) {
+        var p = o._p; if (!p) return;
+        var price = p.price_cents === 0 ? "مجاني" : p.price_cents == null ? "اسأل عن السعر" : (yr && p.price_yearly_cents > 0) ? money(p.price_yearly_cents) + " ج/سنة" : money(p.price_cents) + " ج/شهر";
+        o.textContent = (p.name_ar || p.name_en) + " - " + price;
+      });
+    };
     var syncPer = function () {
+      relabel();
       var v = sel.value, paid = v !== "trial" && v !== "share" && !info.offline, y = paid && yearlyOf(v);
       perL.style.display = y ? "" : "none";
       per.value = (y && window.AQ_PERIOD === "y") ? "yearly" : "monthly";
