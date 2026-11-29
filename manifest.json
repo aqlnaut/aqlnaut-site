@@ -1,0 +1,7 @@
+{
+  "version": "v40h",
+  "notes_en": "Built-in update source: owners no longer type an address. Monthly/yearly choice is recorded on signup requests, share-of-sales percentage, Aria hidden on the QR page when off.",
+  "notes_ar": "مصدر التحديثات بقى جاهز من غير ما تكتب عنوان. الطلبات بتسجل شهري/سنوي، نسبة المبيعات، والمساعد Aria بيختفي من صفحة الـQR لو مقفول.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40h/3-aqlnaut-dine-v40h.zip",
+  "sha256": "5b849009271ba8eba1f13ee3430d161fa9a60e6f416a0720bbf9e7842c100502"
+}
