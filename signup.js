@@ -100,7 +100,7 @@
       else if (info.offline) hint.textContent = "هنكلمك على واتساب ونبعتلك طريقة الدفع.";
       else {
         var p = info.plans.filter(function (x) { return x.code === v; })[0];
-        hint.textContent = !p ? "" : (p.price_cents === 0 ? "الباقة مجانية دلوقتي. هنتواصل معاك نفعّل حسابك." : "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل.") + (p ? " رسوم التركيب والإعداد 3000 جنيه مرة واحدة، وكل فرع إضافي 299 جنيه." : "");
+        hint.textContent = !p ? "" : (p.price_cents === 0 ? "الباقة مجانية دلوقتي. هنتواصل معاك نفعّل حسابك." : "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل.") + (p ? " رسوم التركيب والإعداد 3000 جنيه مرة واحدة، وكل فرع إضافي 299 جنيه مرة واحدة." : "");
       }
     };
     sel.addEventListener("change", setHint);
