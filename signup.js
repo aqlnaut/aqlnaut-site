@@ -93,29 +93,40 @@
       sel.appendChild(el("option", { value: "share", text: "نسبة من المبيعات (بدون اشتراك ثابت)" }));
       sel.appendChild(el("option", { value: "trial", text: "عايز تجربة بس (بدون دفع)" }));
     }
+    var per = el("select", { name: "billing_period", id: "aq-period" }, [el("option", { value: "monthly", text: "شهري" }), el("option", { value: "yearly", text: "سنوي (بسعر أقل)" })]);
+    var perL = el("label", { "for": "aq-period", "class": "aq-full" }, [el("span", { text: "نظام الدفع" }), per]);
+    var yearlyOf = function (v) { var p = info.plans.filter(function (x) { return x.code === v; })[0]; return p && p.price_yearly_cents > 0 ? p : null; };
+    var syncPer = function () {
+      var v = sel.value, paid = v !== "trial" && v !== "share" && !info.offline, y = paid && yearlyOf(v);
+      perL.style.display = y ? "" : "none";
+      per.value = (y && window.AQ_PERIOD === "y") ? "yearly" : "monthly";
+    };
+    per.addEventListener("change", function () { window.AQ_PERIOD = per.value === "yearly" ? "y" : "m"; window.dispatchEvent(new Event("aq-period-set")); setHint(); });
+    window.addEventListener("aq-period", function () { syncPer(); setHint(); });
     var hint = el("p", { id: "aq-hint" });
     var setHint = function () {
       var v = sel.value;
-      applyMode(v);
+      applyMode(v); syncPer();
       if (v === "trial") hint.textContent = "مفيش دفع دلوقتي. هنتواصل معاك نجهزلك تجربة.";
       else if (v === "share") hint.textContent = (window.AQ_SHARE_PCT ? "مفيش اشتراك ثابت. النسبة " + window.AQ_SHARE_PCT + "% من المبيعات. " : "مفيش اشتراك ثابت. ") + "هنكلمك نشرحلك كل حاجة قبل أي خطوة.";
       else if (info.offline) hint.textContent = "تعذّر الاتصال بالسيرفر دلوقتي، فالطلب هيتبعت عبر واتساب.";
       else {
         var p = info.plans.filter(function (x) { return x.code === v; })[0];
-        hint.textContent = !p ? "" : (p.price_cents === 0 ? "الباقة مجانية دلوقتي. هنتواصل معاك نفعّل حسابك." : "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل.") + (p ? " رسوم التركيب والإعداد 3000 جنيه مرة واحدة، وكل فرع إضافي 299 جنيه مرة واحدة." : "");
+        var yr = per.value === "yearly" && p && p.price_yearly_cents > 0; hint.textContent = !p ? "" : (p.price_cents === 0 ? "الباقة مجانية دلوقتي. هنتواصل معاك نفعّل حسابك." : "بعد الإرسال هتحوّل " + money(yr ? p.price_yearly_cents : p.price_cents) + (yr ? " جنيه (اشتراك سنوي)" : " جنيه (اشتراك شهري)") + " وتكتب الكود في التحويل.") + (p ? " رسوم التركيب والإعداد 3000 جنيه مرة واحدة، وكل فرع إضافي 299 جنيه مرة واحدة." : "");
       }
     };
     sel.addEventListener("change", setHint);
     var pre = new URLSearchParams(location.search).get("plan");
     if (window.AQ_PENDING_PLAN) pre = window.AQ_PENDING_PLAN;
     if (pre) sel.value = pre;
+    syncPer();
     var noteIn = el("textarea", { name: "note", id: "aq-note", maxlength: "500", rows: "2" });
     var trap = el("div", { style: "position:absolute;left:-9999px;height:0;overflow:hidden", "aria-hidden": "true" },
       [el("label", {}, [el("span", { text: "Website" }), el("input", { name: "website", tabindex: "-1", autocomplete: "off" })])]);
     var msg = el("p", { id: "aq-msg", role: "alert" });
     var btn = el("button", { type: "submit", text: "ابعت الطلب" });
     var fld = function (l, full) { if (full) l.className = "aq-full"; return l; };
-    [fld(reg(el("label", { "for": "aq-plan", "class": "aq-full" }, [el("span", { text: "اختيارك" }), sel]), sel, "pst", ""), 0), hint,
+    [fld(reg(el("label", { "for": "aq-plan", "class": "aq-full" }, [el("span", { text: "اختيارك" }), sel]), sel, "pst", ""), 0), reg(perL, per, "p", ""), hint,
      field("restaurant_name", "اسم المطعم / الكافيه", "text", "pst", "pst"),
      field("owner_name", "اسمك", "text", "pst", "pst"),
      field("phone", "رقم التليفون (واتساب لو أمكن)", "tel", "pst", "pst"),
