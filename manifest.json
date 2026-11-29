@@ -1,7 +1,7 @@
 {
-  "version": "v40i",
-  "notes_en": "Premium design layer: softer drifting background, frosted sidebar, lifted glass cards, gradient buttons, rounder inputs and entrance motion on every screen. Light only; no data changes.",
-  "notes_ar": "تصميم أرقى: خلفية بتتحرك بهدوء، سايد بار زجاجي، كروت أنضف بتترفع، أزرار بتدرّج، وحركة دخول في كل الشاشات. فاتح فقط وبدون تغيير في البيانات.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40i/1-aqlnaut-dine-v40i.zip",
-  "sha256": "59390ad6e7f7fd40fd8bdcc3723aec9fb8092fb3d45ed0d509d7de550338900b"
+  "version": "v40j",
+  "notes_en": "Vendor profile and admin accounts (the primary admin cannot be deleted), fix for the stuck restart notice, and one-click restart after an update.",
+  "notes_ar": "صفحة ملف الأدمن وحسابات الأدمنز (الحساب الأساسي مينفعش يتمسح)، وإصلاح علامة إعادة التشغيل اللي كانت بتفضل ظاهرة، وإعادة تشغيل بضغطة واحدة بعد التحديث.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40j/1-aqlnaut-dine-v40j.zip",
+  "sha256": "fac4c1d61ba6fa00c56692b44835fe489639aad862fc517a00b5108efb1b5a33"
 }
