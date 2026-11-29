@@ -43,9 +43,9 @@
 
   /* if his server is switched off or unreachable the form still shows; it then sends the request through WhatsApp instead */
   var OFFLINE = { open: true, inquiry: true, offline: true, plans: [
-    { code: "starter", name_ar: "ستارتر", name_en: "Starter", price_cents: 69900 },
-    { code: "pro", name_ar: "برو", name_en: "Pro", price_cents: 119900 },
-    { code: "business", name_ar: "بزنس", name_en: "Business", price_cents: 199900 }] };
+    { code: "starter", name_ar: "ستارتر", name_en: "Starter", price_cents: null },
+    { code: "pro", name_ar: "برو", name_en: "Pro", price_cents: null },
+    { code: "business", name_ar: "بزنس", name_en: "Business", price_cents: null }] };
   fetch(API + "/public/signup/info").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); })
     .catch(function () { return OFFLINE; }).then(function (info) {
     if (!info.open || !info.plans || !info.plans.length) return;
@@ -83,7 +83,7 @@
     };
     var sel = el("select", { name: "plan_code", id: "aq-plan", required: "required" });
     info.plans.forEach(function (p) {
-      var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + (p.price_cents === 0 ? "مجاني" : money(p.price_cents) + " ج/شهر") });
+      var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + (p.price_cents === 0 ? "مجاني" : p.price_cents == null ? "اسأل عن السعر" : money(p.price_cents) + " ج/شهر") });
       sel.appendChild(o);
     });
     /* share and trial are always offered; an older server (no "inquiry") gets them through WhatsApp instead */
