@@ -83,6 +83,8 @@ var T={en:{n_features:"Features",
   kick_p:"Subscriptions",
   h_pricing:"Plans that fit your venue",
   plans_note:"Prices are monthly, in Egyptian pounds.",
+  ex1:"Each additional branch: 299 EGP",
+  ex2:"One-time installation, setup and system launch fee: 3,000 EGP (first time only)",
   form_t:"Register your interest",
   form_b:"Send request",
   form_n:"When you press Send request, your details go to our email via FormSubmit, then WhatsApp opens with a ready message for you to confirm yourself. We use your details only to reply to your request, and we send offers only if you opted in above. See our <a href='privacy.html'>Privacy Policy</a>.",
@@ -133,14 +135,14 @@ f.addEventListener("submit",function(e){e.preventDefault();var bad=null;f.queryS
 document.getElementById("again").onclick=function(){f.reset();th.hidden=true;f.hidden=false}})();
 if(CONFIG.email){var ml=document.getElementById("mail");ml.href="mailto:"+CONFIG.email;ml.textContent=CONFIG.email;document.getElementById("mailrow").hidden=false}
 var PLANS=[
-{c:"starter",pr:699,n:["ستارتر","Starter"],i:[["نقطة البيع والفواتير","الطاولات وقائمة QR","تقارير أساسية","فرع واحد"],["Cashier and receipts","Tables and QR menu","Basic reports","One branch"]]},
+{c:"starter",pr:699,n:["ستارتر","Starter"],i:[["نقطة البيع والفواتير","الطاولات وقائمة QR","تقارير أساسية"],["Cashier and receipts","Tables and QR menu","Basic reports"]]},
 {c:"pro",pr:1199,pop:1,n:["برو","Pro"],i:[["كل مزايا ستارتر","شاشتا المطبخ والبار","المخزون والوصفات","الحجوزات وطلبات التوصيل","العروض والولاء"],["Everything in Starter","Kitchen and bar screens","Stock and recipes","Reservations and delivery orders","Offers and loyalty"]]},
-{c:"business",pr:1999,n:["بزنس","Business"],i:[["كل مزايا برو","فروع متعددة","مساعدة Aria","دعم بأولوية","إعداد وتدريب"],["Everything in Pro","Multiple branches","Aria assistant","Priority support","Setup and training"]]},
+{c:"business",pr:1999,n:["بزنس","Business"],i:[["كل مزايا برو","مساعدة Aria","دعم بأولوية","إعداد وتدريب"],["Everything in Pro","Aria assistant","Priority support","Setup and training"]]},
 {c:"share",n:["نسبة من المبيعات","Share of sales"],i:[["بدون اشتراك ثابت","تدفع نسبة من مبيعاتك عبر النظام","كل مزايا برو","مناسبة للأماكن الجديدة"],["No fixed subscription","Pay a share of sales made through the system","Everything in Pro","Good for new venues"]]}];
 function renderPlans(){var en=document.documentElement.lang=="en",k=en?1:0,ps=document.getElementById("plans");ps.innerHTML="";
 PLANS.forEach(function(p){var d=document.createElement("article");d.className="plan in"+(p.pop?" pop":"");
-var price=p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b> "+(en?"EGP / month":"ج / شهر")+"</p>":"";
-d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr?(en?"Subscribe":"اشترك الآن"):(en?"Ask for details":"اسأل عن التفاصيل"))+"</a>";
+var price=p.pr===0?"<p class='price'><b>"+(en?"Free":"مجاني")+"</b></p>":(p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b> "+(en?"EGP / month":"ج / شهر")+"</p>":"");
+d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr>0?(en?"Subscribe":"اشترك الآن"):(p.pr===0?(en?"Get started":"ابدأ الآن"):(en?"Ask for details":"اسأل عن التفاصيل")))+"</a>";
 if(p.c){d.querySelector(".ask").addEventListener("click",function(e){
  var go=function(){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c}))sel.value=p.c,sel.dispatchEvent(new Event("change"));document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})};
  if(!window.AQ_SIGNUP_API)return;e.preventDefault();window.AQ_PENDING_PLAN=p.c;
@@ -149,7 +151,7 @@ if(p.c){d.querySelector(".ask").addEventListener("click",function(e){
  document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"});var href=d.querySelector(".ask").href;
  setTimeout(function(){if(document.getElementById("aq-form"))go();else location.href=href},2500)})}
 ps.appendChild(d)})}
-function syncPrices(){(window.AQ_LIVE_PLANS||[]).forEach(function(lp){PLANS.forEach(function(p){if(p.c===lp.code&&lp.price_cents>0)p.pr=lp.price_cents/100})});renderPlans()}
+function syncPrices(){(window.AQ_LIVE_PLANS||[]).forEach(function(lp){PLANS.forEach(function(p){if(p.c===lp.code&&lp.price_cents>=0)p.pr=lp.price_cents/100})});renderPlans()}
 window.addEventListener("aq-plans",syncPrices);if(window.AQ_LIVE_PLANS)syncPrices();
 renderPlans();var _s2=setLang;setLang=function(l){_s2(l);renderPlans()};
 document.getElementById("pricing").hidden=false;document.getElementById("npr").hidden=false;
