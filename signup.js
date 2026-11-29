@@ -52,7 +52,7 @@
     .catch(function () { return OFFLINE; }).then(function (info) {
     if (!info.open || !info.plans || !info.plans.length) return;
     /* the server owns the real prices: let the cards on the page show the same numbers */
-    if (!info.offline) { window.AQ_LIVE_PLANS = info.plans; window.dispatchEvent(new CustomEvent("aq-plans")); }
+    if (!info.offline) { window.AQ_LIVE_PLANS = info.plans; window.AQ_SHARE_PCT = info.share_percent || ""; window.dispatchEvent(new CustomEvent("aq-plans")); }
     root.innerHTML = "";
     root.setAttribute("dir", "rtl");
     var pr = document.getElementById("pricing"); if (pr) pr.classList.add("aq-dark");
@@ -98,7 +98,7 @@
       var v = sel.value;
       applyMode(v);
       if (v === "trial") hint.textContent = "مفيش دفع دلوقتي. هنتواصل معاك نجهزلك تجربة.";
-      else if (v === "share") hint.textContent = "مفيش اشتراك ثابت. هنكلمك نشرحلك النسبة قبل أي حاجة.";
+      else if (v === "share") hint.textContent = (window.AQ_SHARE_PCT ? "مفيش اشتراك ثابت. النسبة " + window.AQ_SHARE_PCT + "% من المبيعات. " : "مفيش اشتراك ثابت. ") + "هنكلمك نشرحلك كل حاجة قبل أي خطوة.";
       else if (info.offline) hint.textContent = "تعذّر الاتصال بالسيرفر دلوقتي، فالطلب هيتبعت عبر واتساب.";
       else {
         var p = info.plans.filter(function (x) { return x.code === v; })[0];
