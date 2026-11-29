@@ -1,9 +1,9 @@
 {
-  "version": "v41",
-  "notes_en": "Premium look: solid cards, a softly moving background and light motion. Also fixes signing in on the server itself when remote access is on.",
-  "notes_ar": "شكل بريميم: كروت صلبة، خلفية بتتحرك بهدوء، وحركات خفيفة. وكمان إصلاح الدخول من السيرفر نفسه لما الدخول عن بعد يكون مفعّل.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v41/1-aqlnaut-dine-v41.zip",
-  "sha256": "46ca718c4f24cd4950ccf5b3542a05f40e9b8ae15adc761f0bf6f0b807d96825",
+  "version": "v41a",
+  "notes_en": "Arabic text no longer has spaced-out letters (login tagline and labels), and the order tracker's first step reads clearly.",
+  "notes_ar": "الحروف العربي مبقتش متباعدة (شعار صفحة الدخول والعناوين)، وأول خطوة في تتبع الطلب بقت واضحة.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v41a/1-aqlnaut-dine-v41a.zip",
+  "sha256": "2842fd01ba74476b2e7d7d44228921231282f53a35a17cd5cc224c6bf9c42018",
   "versions": {
     "v40k": {
       "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40k/1-aqlnaut-dine-v40k.zip",
@@ -16,6 +16,12 @@
       "sha256": "345ebed3f5f75777767bbcf7b8edcd6797eba3f4b3be8435eea954a1ebb6baa2",
       "notes_en": "Per-restaurant update control, several primary admins, and safe remote two-factor setup for new admins.",
       "notes_ar": "تحكم في التحديثات لكل مطعم، أكتر من أدمن أساسي، وإعداد آمن للمصادقة بخطوتين عن بعد للأدمنز الجداد."
+    },
+    "v41": {
+      "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v41/1-aqlnaut-dine-v41.zip",
+      "sha256": "46ca718c4f24cd4950ccf5b3542a05f40e9b8ae15adc761f0bf6f0b807d96825",
+      "notes_en": "Premium look: solid cards, a softly moving background and light motion. Also fixes signing in on the server itself when remote access is on.",
+      "notes_ar": "شكل بريميم: كروت صلبة، خلفية بتتحرك بهدوء، وحركات خفيفة. وكمان إصلاح الدخول من السيرفر نفسه لما الدخول عن بعد يكون مفعّل."
     }
   },
   "restaurants": {}
