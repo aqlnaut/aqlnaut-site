@@ -83,7 +83,7 @@
     };
     var sel = el("select", { name: "plan_code", id: "aq-plan", required: "required" });
     info.plans.forEach(function (p) {
-      var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + money(p.price_cents) + " ج/شهر" });
+      var o = el("option", { value: p.code, text: (p.name_ar || p.name_en) + " - " + (p.price_cents === 0 ? "مجاني" : money(p.price_cents) + " ج/شهر") });
       sel.appendChild(o);
     });
     /* share and trial are always offered; an older server (no "inquiry") gets them through WhatsApp instead */
@@ -100,7 +100,7 @@
       else if (info.offline) hint.textContent = "هنكلمك على واتساب ونبعتلك طريقة الدفع.";
       else {
         var p = info.plans.filter(function (x) { return x.code === v; })[0];
-        hint.textContent = p ? "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل." : "";
+        hint.textContent = !p ? "" : (p.price_cents === 0 ? "الباقة مجانية دلوقتي. هنتواصل معاك نفعّل حسابك." : "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل.") + (p ? " رسوم التركيب والإعداد 3000 جنيه مرة واحدة، وكل فرع إضافي 299 جنيه." : "");
       }
     };
     sel.addEventListener("change", setHint);
@@ -171,6 +171,14 @@
             root.appendChild(el("div", { id: "aq-done" }, [
               el("h2", { text: "وصلنا طلبك" }),
               el("p", { text: tr ? "هنتواصل معاك قريب نجهزلك تجربة. مفيش أي دفع مطلوب." : "هنتواصل معاك قريب نشرحلك نظام النسبة من المبيعات." }),
+              el("p", { id: "aq-ref", dir: "ltr", text: res.b.ref_code, style: "font-size:1.6em;font-weight:700;text-align:center;color:#fff" })
+            ])); keepView();
+            return;
+          }
+          if (!(res.b.amount_cents > 0)) {
+            root.appendChild(el("div", { id: "aq-done" }, [
+              el("h2", { text: "وصلنا طلبك" }),
+              el("p", { text: "الباقة مجانية دلوقتي، مفيش تحويل مطلوب. هنتواصل معاك نفعّل حسابك ونتفق على التركيب (رسوم التركيب والتشغيل 3000 جنيه مرة واحدة)." }),
               el("p", { id: "aq-ref", dir: "ltr", text: res.b.ref_code, style: "font-size:1.6em;font-weight:700;text-align:center;color:#fff" })
             ])); keepView();
             return;
