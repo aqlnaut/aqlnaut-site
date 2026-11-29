@@ -1,7 +1,7 @@
 {
-  "version": "v40h",
-  "notes_en": "Built-in update source: owners no longer type an address. Monthly/yearly choice is recorded on signup requests, share-of-sales percentage, Aria hidden on the QR page when off.",
-  "notes_ar": "مصدر التحديثات بقى جاهز من غير ما تكتب عنوان. الطلبات بتسجل شهري/سنوي، نسبة المبيعات، والمساعد Aria بيختفي من صفحة الـQR لو مقفول.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40h/3-aqlnaut-dine-v40h.zip",
-  "sha256": "5b849009271ba8eba1f13ee3430d161fa9a60e6f416a0720bbf9e7842c100502"
+  "version": "v40i",
+  "notes_en": "Premium design layer: softer drifting background, frosted sidebar, lifted glass cards, gradient buttons, rounder inputs and entrance motion on every screen. Light only; no data changes.",
+  "notes_ar": "تصميم أرقى: خلفية بتتحرك بهدوء، سايد بار زجاجي، كروت أنضف بتترفع، أزرار بتدرّج، وحركة دخول في كل الشاشات. فاتح فقط وبدون تغيير في البيانات.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40i/1-aqlnaut-dine-v40i.zip",
+  "sha256": "59390ad6e7f7fd40fd8bdcc3723aec9fb8092fb3d45ed0d509d7de550338900b"
 }
