@@ -46,7 +46,9 @@
     { code: "starter", name_ar: "ستارتر", name_en: "Starter", price_cents: null },
     { code: "pro", name_ar: "برو", name_en: "Pro", price_cents: null },
     { code: "business", name_ar: "بزنس", name_en: "Business", price_cents: null }] };
-  fetch(API + "/public/signup/info").then(function (r) { if (!r.ok) throw new Error("x"); return r.json(); })
+  var getInfo = function () { return fetch(API + "/public/signup/info").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }); };
+  /* one retry after a short pause, so a hiccup does not switch the visitor to the WhatsApp path */
+  getInfo().catch(function (e1) { return new Promise(function (ok) { setTimeout(ok, 1500); }).then(getInfo).catch(function (e2) { try { console.warn("AQLNAUT: could not reach the platform:", String(e2 && e2.message || e2)); } catch (x) {} throw e2; }); })
     .catch(function () { return OFFLINE; }).then(function (info) {
     if (!info.open || !info.plans || !info.plans.length) return;
     /* the server owns the real prices: let the cards on the page show the same numbers */
@@ -97,7 +99,7 @@
       applyMode(v);
       if (v === "trial") hint.textContent = "مفيش دفع دلوقتي. هنتواصل معاك نجهزلك تجربة.";
       else if (v === "share") hint.textContent = "مفيش اشتراك ثابت. هنكلمك نشرحلك النسبة قبل أي حاجة.";
-      else if (info.offline) hint.textContent = "هنكلمك على واتساب ونبعتلك طريقة الدفع.";
+      else if (info.offline) hint.textContent = "تعذّر الاتصال بالسيرفر دلوقتي، فالطلب هيتبعت عبر واتساب.";
       else {
         var p = info.plans.filter(function (x) { return x.code === v; })[0];
         hint.textContent = !p ? "" : (p.price_cents === 0 ? "الباقة مجانية دلوقتي. هنتواصل معاك نفعّل حسابك." : "بعد الإرسال هتحوّل " + money(p.price_cents) + " جنيه وتكتب الكود في التحويل.") + (p ? " رسوم التركيب والإعداد 3000 جنيه مرة واحدة، وكل فرع إضافي 299 جنيه مرة واحدة." : "");
