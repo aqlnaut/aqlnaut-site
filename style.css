@@ -290,3 +290,11 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 @media(max-width:900px){.tile.big{min-height:520px}.tile.big .phone-float{width:200px}}
 @media(prefers-reduced-motion:reduce){.tile.big .phone-float{animation:none}}
 @media(max-width:900px){.tile.big{min-height:0;justify-content:flex-start}.tile.big .phone-float{position:relative;top:0;width:190px;height:300px;object-fit:cover;object-position:top;margin:18px auto 22px;animation:none;transform:rotate(-3deg)}}
+
+.period{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 26px;padding:5px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.period button{font:inherit;font-weight:700;color:rgba(255,255,255,.8);background:transparent;border:0;padding:10px 26px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.period button:hover{color:#fff}.period button:active{transform:scale(.96)}
+.period button.on{background:linear-gradient(135deg,#ff8a2b,#ff5e00);color:#fff;box-shadow:0 8px 24px rgba(255,106,0,.4)}
+.period button i{font-style:normal;font-size:.72rem;margin-inline-start:6px;opacity:.95}
+@media(max-width:480px){.period button{padding:9px 16px}.period button i{display:block;margin:0}}
+.brand img{mix-blend-mode:normal!important;background:transparent!important}
