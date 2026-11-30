@@ -1,9 +1,9 @@
 {
-  "version": "v42",
-  "notes_en": "Full design control: each restaurant and each super admin can set their own background, image, corners, cards, spacing, text size and side menu. The soft moving background now shows, and the guest AI button no longer covers other buttons.",
-  "notes_ar": "تحكم كامل في التصميم: كل مطعم وكل سوبر أدمن يقدر يختار خلفيته وصورته وزواياه وكروته والمسافات وحجم الخط والقائمة الجانبية. والخلفية الهادية المتحركة بقت ظاهرة، وزرار المساعد في منيو الضيوف مبقاش يغطي على زراير تانية.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v42/1-aqlnaut-dine-v42.zip",
-  "sha256": "a41749a04f91af2e3791589a8f829a5e25f18e56b87e56d05b90d22ee646f3db",
+  "version": "v1.0",
+  "notes_en": "The first real release. The system starts empty: create the super admin and add your real restaurant. Proximity notifications removed. Company and system dates on the login page and menus. Font choice and smoother design controls. Existing installs keep all their data.",
+  "notes_ar": "أول إصدار حقيقي. السيستم بيبدأ فاضي: اعمل السوبر أدمن وضيف مطعمك الحقيقي. اتشال إشعار القرب. تواريخ الشركة والسيستم في صفحة الدخول والمنيو. اختيار الخط وتحكم أنعم في التصميم. التحديث بيحافظ على كل بيانات المطاعم.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v1.0/3-1-aqlnaut-dine-v1.0.zip",
+  "sha256": "3afdb75b5ef3def7d21414e3114c74d3e34e7f02560341b0748108f873cd028e",
   "versions": {
     "v40k": {
       "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40k/1-aqlnaut-dine-v40k.zip",
@@ -28,7 +28,12 @@
       "sha256": "2842fd01ba74476b2e7d7d44228921231282f53a35a17cd5cc224c6bf9c42018",
       "notes_en": "Arabic text no longer has spaced-out letters (login tagline and labels), and the order tracker's first step reads clearly.",
       "notes_ar": "الحروف العربي مبقتش متباعدة (شعار صفحة الدخول والعناوين)، وأول خطوة في تتبع الطلب بقت واضحة."
+    },
+    "v42": {
+      "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v42/1-aqlnaut-dine-v42.zip",
+      "sha256": "a41749a04f91af2e3791589a8f829a5e25f18e56b87e56d05b90d22ee646f3db",
+      "notes_en": "Full design control: each restaurant and each super admin can set their own background, image, corners, cards, spacing, text size and side menu. The soft moving background now shows, and the guest AI button no longer covers other buttons.",
+      "notes_ar": "تحكم كامل في التصميم: كل مطعم وكل سوبر أدمن يقدر يختار خلفيته وصورته وزواياه وكروته والمسافات وحجم الخط والقائمة الجانبية. والخلفية الهادية المتحركة بقت ظاهرة، وزرار المساعد في منيو الضيوف مبقاش يغطي على زراير تانية."
     }
-  },
-  "restaurants": {}
+  }
 }
