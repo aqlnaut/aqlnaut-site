@@ -1,9 +1,9 @@
 {
-  "version": "v1.0",
-  "notes_en": "The first real release. The system starts empty: create the super admin and add your real restaurant. Proximity notifications removed. Company and system dates on the login page and menus. Font choice and smoother design controls. Existing installs keep all their data.",
-  "notes_ar": "أول إصدار حقيقي. السيستم بيبدأ فاضي: اعمل السوبر أدمن وضيف مطعمك الحقيقي. اتشال إشعار القرب. تواريخ الشركة والسيستم في صفحة الدخول والمنيو. اختيار الخط وتحكم أنعم في التصميم. التحديث بيحافظ على كل بيانات المطاعم.",
-  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v1.0/3-1-aqlnaut-dine-v1.0.zip",
-  "sha256": "3afdb75b5ef3def7d21414e3114c74d3e34e7f02560341b0748108f873cd028e",
+  "version": "v1.1",
+  "notes_en": "Floor map with drag-to-place tables and clear free, busy and needs-bill states. Waiters take orders from their own phone: tap a table on the map, or open a per-table staff link (NFC sticker or waiter-only QR). Staff orders go to the kitchen and the bar. Fixes for waiter and cashier menu access. Existing installs keep all their data.",
+  "notes_ar": "خريطة صالة بتسحب فيها الترابيزات مكانها، وألوان واضحة (فاضية/مشغولة/مستنية الحساب). الويتر ياخد الأوردر من موبايله: يدوس على الترابيزة في الخريطة أو يفتح لينك الترابيزة (ستيكر NFC أو QR للويتر بس). أوردر الويتر بيروح للمطبخ والبار. وإصلاح صلاحية المنيو للويتر والكاشير. التحديث بيحافظ على كل بيانات المطاعم.",
+  "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v1.1/1-aqlnaut-dine-v1.1.zip",
+  "sha256": "0df431e5bed82e14631011f4ccf3cb8be5f981b3c3095624e212cdd5b45cd891",
   "versions": {
     "v40k": {
       "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v40k/1-aqlnaut-dine-v40k.zip",
@@ -34,6 +34,12 @@
       "sha256": "a41749a04f91af2e3791589a8f829a5e25f18e56b87e56d05b90d22ee646f3db",
       "notes_en": "Full design control: each restaurant and each super admin can set their own background, image, corners, cards, spacing, text size and side menu. The soft moving background now shows, and the guest AI button no longer covers other buttons.",
       "notes_ar": "تحكم كامل في التصميم: كل مطعم وكل سوبر أدمن يقدر يختار خلفيته وصورته وزواياه وكروته والمسافات وحجم الخط والقائمة الجانبية. والخلفية الهادية المتحركة بقت ظاهرة، وزرار المساعد في منيو الضيوف مبقاش يغطي على زراير تانية."
+    },
+    "v1.0": {
+      "package_url": "https://github.com/aqlnaut/aqlnaut-site/releases/download/v1.0/3-1-aqlnaut-dine-v1.0.zip",
+      "sha256": "3afdb75b5ef3def7d21414e3114c74d3e34e7f02560341b0748108f873cd028e",
+      "notes_en": "The first real release. The system starts empty: create the super admin and add your real restaurant. Proximity notifications removed. Company and system dates on the login page and menus. Font choice and smoother design controls. Existing installs keep all their data.",
+      "notes_ar": "أول إصدار حقيقي. السيستم بيبدأ فاضي: اعمل السوبر أدمن وضيف مطعمك الحقيقي. اتشال إشعار القرب. تواريخ الشركة والسيستم في صفحة الدخول والمنيو. اختيار الخط وتحكم أنعم في التصميم. التحديث بيحافظ على كل بيانات المطاعم."
     }
   }
 }
