@@ -94,7 +94,7 @@ var T={en:{n_features:"Features",
   o4:"Other",
   l_project:"Project you want to try",
   op0:"Choose a project",
-  op1:"AQLNAUT Dine (restaurants and cafes)",
+  op1:"AQLNAUT Dine",
   op2:"Another project or a new idea",
   e_proj:"Choose the project you want to try",
   n_about:"About",
@@ -161,7 +161,6 @@ if(tilt&&!rm)addEventListener("scroll",function(){var p=Math.min(scrollY/500,1);
 [["s-fb",CONFIG.facebook||CONFIG.social.facebook],["s-ig",CONFIG.social.instagram],["s-tt",CONFIG.social.tiktok]].forEach(function(p){if(p[1]){var el=document.getElementById(p[0]);el.href=p[1];el.hidden=false}})})();
 document.querySelectorAll("[data-proj]").forEach(function(b){b.addEventListener("click",function(){var s=document.querySelector("#lead select[name=project]");s.value=b.dataset.proj;s.dispatchEvent(new Event("change"))})});
 /* contact form */
-var adv=document.getElementById("adv");adv.addEventListener("click",function(e){e.preventDefault();var en=document.documentElement.lang=="en";location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(en?"Hello, I would like to ask about advertising with AQLNAUT.":"مرحبًا، أود الاستفسار عن الإعلان مع AQLNAUT.")});
 (function(){var f=document.getElementById("lead"),th=document.getElementById("thanks");
 function en(){return document.documentElement.lang=="en"}
 function dineOn(){return f.elements.project.value=="AQLNAUT Dine"}
@@ -170,7 +169,7 @@ function ok(el){if(el.closest("#dineF")&&!dineOn())return true;var v=el.value.tr
 function mark(el){var g=el.closest(".fld");if(!g)return true;var good=ok(el);g.classList.toggle("bad",!good);return good}
 f.querySelectorAll("input,textarea,select[name=project]").forEach(function(el){el.addEventListener("change",function(){mark(el)});el.addEventListener("blur",function(){if(el.value||el.closest(".fld").classList.contains("bad"))mark(el)});el.addEventListener("input",function(){if(el.closest(".fld").classList.contains("bad"))mark(el)})});
 f.elements.project.addEventListener("change",sync);
-f.addEventListener("submit",function(e){e.preventDefault();var bad=null;f.querySelectorAll("input,select[name=project]").forEach(function(el){if(el.closest("#dineF")&&!dineOn())return;if(!mark(el)&&!bad)bad=el});if(bad){bad.focus();return}
+f.addEventListener("submit",function(e){e.preventDefault();var bad=null;f.querySelectorAll("input,select[name=project]").forEach(function(el){if(el.closest("#dineF")&&!dineOn())return;if(!mark(el)&&!bad)bad=el});if(bad){(bad._dd||bad).focus();return}
  var v=function(n){return f.elements[n].value.trim()};var mk=f.elements.marketing&&f.elements.marketing.checked;
  var m="طلب تجربة - AQLNAUT\nالمشروع: "+v("project")+"\nالاسم: "+v("name")+"\nالهاتف: "+v("phone")+(dineOn()?"\nالمكان: "+v("venue")+" ("+v("type")+")\nعدد الفروع: "+v("branches")+"\nالمدينة: "+v("city"):"")+(v("msg")?"\nملاحظات: "+v("msg"):"")+(mk?"\nموافق على استقبال العروض التسويقية: نعم":"");
  var url="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m);
@@ -283,3 +282,22 @@ document.addEventListener("pointerout",function(e){
 })();
 
 document.querySelectorAll("[data-img]").forEach(function(e){if(window.IMG[e.dataset.img])e.src=IMG[e.dataset.img]});
+
+/* styled dropdowns */
+(function(){document.querySelectorAll(".fld select").forEach(function(s){
+ var w=document.createElement("div");w.className="dd";s.parentNode.insertBefore(w,s);w.appendChild(s);s.classList.add("dd-native");s.tabIndex=-1;s.setAttribute("aria-hidden","true");
+ var b=document.createElement("button");b.type="button";b.className="dd-btn";b.setAttribute("aria-haspopup","listbox");b.setAttribute("aria-expanded","false");
+ var l=document.createElement("ul");l.className="dd-list";l.setAttribute("role","listbox");l.hidden=true;w.appendChild(b);w.appendChild(l);s._dd=b;
+ function build(){l.innerHTML="";[].forEach.call(s.options,function(o,i){if(!o.value&&s.name=="project"&&false)return;var li=document.createElement("li");li.setAttribute("role","option");li.dataset.i=i;li.textContent=o.textContent;if(!o.value&&s.name=="project")li.className="ph";if(i==s.selectedIndex)li.className+=" on";l.appendChild(li)})}
+ function label(){var o=s.options[s.selectedIndex];b.textContent=o?o.textContent:"";b.classList.toggle("ph",!s.value&&s.name=="project")}
+ function close(){l.hidden=true;w.classList.remove("open");b.setAttribute("aria-expanded","false")}
+ function open(){document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.querySelector(".dd-list").hidden=true});build();l.hidden=false;w.classList.add("open");b.setAttribute("aria-expanded","true")}
+ b.addEventListener("click",function(){l.hidden?open():close()});
+ l.addEventListener("click",function(e){var li=e.target.closest("li");if(!li)return;s.selectedIndex=+li.dataset.i;s.dispatchEvent(new Event("change",{bubbles:true}));label();close();b.focus()});
+ b.addEventListener("keydown",function(e){if(e.key=="Escape"){close();return}if(e.key=="ArrowDown"||e.key=="ArrowUp"){e.preventDefault();var n=s.selectedIndex+(e.key=="ArrowDown"?1:-1);if(n>=0&&n<s.options.length){s.selectedIndex=n;s.dispatchEvent(new Event("change",{bubbles:true}));label();if(!l.hidden)build()}}});
+ s.addEventListener("change",label);
+ new MutationObserver(label).observe(s,{childList:true,subtree:true,characterData:true});
+ var f=s.form;if(f)f.addEventListener("reset",function(){setTimeout(label,0)});
+ var lg=document.getElementById("lang");if(lg)lg.addEventListener("click",function(){setTimeout(label,30)});
+ label();});
+document.addEventListener("click",function(e){if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.querySelector(".dd-list").hidden=true})});})();
