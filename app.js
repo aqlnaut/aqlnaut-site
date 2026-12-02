@@ -101,16 +101,16 @@ var T={en:{n_features:"Features",
   n_projects:"Projects",
   eyebrow:"AQLNAUT — Egyptian software company",
   h1:"We build systems<br>that run your business.",
-  lead:"Calm, fast, Arabic-first software for real businesses. We keep building new projects.",
+  lead:"An Egyptian software company that designs and builds fast Arabic systems to manage and run businesses.",
   cta1:"Our projects",
   cta2:"Contact us",
   k1:"year founded",
   k2:"Arabic and English",
   k3:"project live",
-  k4:"Tanta, Egypt",
+  k4:"Egypt",
   kick_ab:"About us",
   h_about:"A software company that starts from your need",
-  about_d:"AQLNAUT is an Egyptian software company from Tanta. We build simple, fast systems that run real businesses, Arabic from the first line, with a calm experience that needs no long training.",
+  about_d:"AQLNAUT is an Egyptian software company that designs and builds custom management and operations systems for business owners, with Arabic and English interfaces, running on your local network.",
   v1t:"Arabic from the ground up",
   v1d:"Fully Arabic interfaces with English for those who need it, not a ready-made translation.",
   v2t:"Calm and fast",
@@ -138,7 +138,7 @@ var T={en:{n_features:"Features",
   contact_d:"Choose the project and send your details. We will show you a trial, or hear your idea.",
   form_s:"Choose the project, fill in your details and we will get back to you soon.",
   foot_tag:"An Egyptian software company. We build Arabic systems that run businesses."}};
-Object.assign(T.en,{"ab1t": "Our story", "ab1d": "We started AQLNAUT in Tanta, Egypt, with a simple idea: software that runs real work should be Arabic, fast, and easy for anyone to use from day one.", "ab2t": "Our mission", "ab2d": "Turn each business's need into a clear system that saves time and cuts mistakes, without complexity or long training.", "ab3t": "Our vision", "ab3d": "To be an Egyptian software company that business owners across the Arab region rely on, with products we build with care and keep improving.", "ab4t": "What we offer", "ab4d": "Management and operations systems with Arabic and English interfaces, installation and support, and new projects built around a client's need.", "how_t": "How we work", "s1t": "We listen", "s1d": "We understand your needs and how you work before any solution.", "s2t": "We design", "s2d": "Simple, clear screens sized to what you need.", "s3t": "We build and test", "s3d": "We build the system and test it before it reaches you.", "s4t": "We deliver and support", "s4d": "We set it up with you and stay beside you after launch.", "pr_t": "What we stand for"});
+Object.assign(T.en,{"ab1t": "Our story", "ab1d": "We started AQLNAUT in Egypt with a simple idea: software that runs real work should be Arabic, fast, and easy for anyone to use from day one.", "ab2t": "Our mission", "ab2d": "Turn each business's need into a clear system that saves time and cuts mistakes, without complexity or long training.", "ab3t": "Our vision", "ab3d": "To be an Egyptian software company that business owners across the Arab region rely on, with products we build with care and keep improving.", "ab4t": "What we offer", "ab4d": "Management and operations systems with Arabic and English interfaces, custom systems built around a client's need, and installation with support after launch.", "how_t": "How we work", "s1t": "We listen", "s1d": "We understand your needs and how you work before any solution.", "s2t": "We design", "s2d": "Simple, clear screens sized to what you need.", "s3t": "We build and test", "s3d": "We build the system and test it before it reaches you.", "s4t": "We deliver and support", "s4d": "We set it up with you and stay beside you after launch.", "pr_t": "What we stand for"});
 var ar={};document.querySelectorAll("[data-i18n]").forEach(function(e){ar[e.dataset.i18n]=e.innerHTML});document.querySelectorAll("[data-o]").forEach(function(e){ar[e.dataset.o]=e.textContent});T.ar=ar;
 function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-i18n]").forEach(function(e){e.innerHTML=T[l][e.dataset.i18n]});
