@@ -106,7 +106,7 @@ var T={en:{n_features:"Features",
   cta2:"Contact us",
   k1:"year founded",
   k2:"Arabic and English",
-  k3:"project live",
+  k3:"projects live + {d} demo",
   k4:"Egypt",
   kick_ab:"About us",
   h_about:"A software company that starts from your need",
@@ -202,3 +202,12 @@ document.querySelectorAll("[data-img]").forEach(function(e){if(window.IMG[e.data
  var lg=document.getElementById("lang");if(lg)lg.addEventListener("click",function(){setTimeout(label,30)});
  label();});
 document.addEventListener("click",function(e){if(!e.target.closest(".dd"))document.querySelectorAll(".dd.open").forEach(function(x){x.classList.remove("open");x.querySelector(".dd-list").hidden=true})});})();
+
+;(function(){var nb=document.getElementById("n-live"),lb=document.getElementById("k3-l");if(!nb||!lb)return;var tpl=null,busy=false;
+function cnt(s){return document.querySelectorAll('.proj .tag[data-status="'+s+'"]').length}
+function render(){if(busy)return;busy=true;nb.textContent=cnt("live");if(tpl)lb.textContent=tpl.replace("{d}",cnt("demo"));busy=false}
+function onLabel(){if(busy)return;var t=lb.textContent;if(t.indexOf("{d}")>-1){tpl=t;render()}}
+var mo=new MutationObserver(onLabel);mo.observe(lb,{childList:true,characterData:true,subtree:true});
+var mt=new MutationObserver(render);document.querySelectorAll(".proj .tag").forEach(function(t){mt.observe(t,{attributes:true,attributeFilter:["data-status"]})});
+var pr=document.getElementById("projects");if(pr)new MutationObserver(render).observe(pr,{childList:true,subtree:true});
+onLabel();render()})();
