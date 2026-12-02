@@ -1,5 +1,6 @@
 // Set before publishing: WhatsApp number (digits, intl format) and Facebook page URL
 window.AQ_WA="201500630506";var CONFIG={whatsapp:"201500630506",facebook:"https://www.facebook.com/profile.php?id=61596987721212",email:"aqlnaut@gmail.com",social:{facebook:"",instagram:"",tiktok:""},plans:[]};
+if(window.AQC&&AQC.settings)for(var _k in AQC.settings)if(AQC.settings[_k])CONFIG[_k]=AQC.settings[_k];if(CONFIG.whatsapp)window.AQ_WA=CONFIG.whatsapp;
 var T={en:{n_features:"Features",
   n_screens:"Screens",
   n_how:"How it works",
