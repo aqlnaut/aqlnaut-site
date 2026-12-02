@@ -193,3 +193,4 @@ h1{margin-bottom:34px;line-height:1.28}.hero .eyebrow{margin-bottom:18px}
 h1{line-height:1.6;margin-bottom:30px}
 @media(max-width:860px){h1{line-height:1.55;margin-bottom:26px}}
 .chat-panel header{padding:18px}
+.trial{display:inline-flex;align-items:center;gap:8px;margin:2px 0 14px;padding:7px 16px;border-radius:999px;background:#fff4ea;color:#c24f00;font-weight:600;font-size:14px}.trial i{width:8px;height:8px;border-radius:50%;background:#ff6a00}
