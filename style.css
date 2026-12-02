@@ -192,3 +192,4 @@ h1{margin-bottom:34px;line-height:1.28}.hero .eyebrow{margin-bottom:18px}
 @media(max-width:600px){#aqchat{inset-block-end:14px;inset-inline-end:14px}.chat-panel{height:min(520px,calc(100vh - 28px))}.fab-t{display:none}.chat-fab{padding:14px}}
 h1{line-height:1.6;margin-bottom:30px}
 @media(max-width:860px){h1{line-height:1.55;margin-bottom:26px}}
+.chat-panel header{padding:18px}
