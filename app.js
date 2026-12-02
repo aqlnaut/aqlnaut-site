@@ -4,7 +4,7 @@ var T={en:{n_features:"Features",
   n_screens:"Screens",
   n_how:"How it works",
   n_contact:"Contact",
-  eyebrow:"AQLNAUT — management for cafes, restaurants and more",
+  
   h1:"Your whole venue.<br>One system.",
   lead:"From the guest's QR order to the profit report. Calm, fast, and Arabic from the ground up.",
   cta1:"Request a demo",
@@ -50,7 +50,7 @@ var T={en:{n_features:"Features",
   contact_d:"Send us a message. We will run a demo and find what fits your place.",
   wa:"Chat on WhatsApp",
   fbl:"Our Facebook page",
-  foot_tag:"Complete management for cafes, restaurants and more.",
+  
   terms:"Terms of Use",
   privacy:"Privacy Policy",
   rights:"All rights reserved.",
@@ -71,20 +71,14 @@ var T={en:{n_features:"Features",
   n_adv:"Advertise",
   kick_a:"Advertising",
   h_adv:"Advertise with us",
-  adv_d:"Show your brand on the menu screens inside cafes, restaurants and more, and on our website. A real audience at the moment of choice.",
+  adv_d:"Show your brand on the AQLNAUT Dine screens inside the places that use it, and on our website. A real audience at the moment of choice.",
   adv_b:"Ask about advertising",
   o5:"Advertising",
-  eyebrow:"AQLNAUT — complete management for cafes, restaurants and more",
+  
   h1:"Every detail of your venue.<br>One system.",
   lead:"From the guest's QR order to the profit report. Calm, fast, and built in Arabic from the ground up.",
   cta1:"Request a demo",
   cta2:"Explore the system",
-  n_pricing:"Plans",
-  kick_p:"Subscriptions",
-  h_pricing:"Plans that fit your venue",
-  plans_note:"Prices are monthly, in Egyptian pounds.",
-  ex1:"Each additional branch: 299 EGP (one-time, per branch)",
-  ex2:"One-time installation, setup and system launch fee: 3,000 EGP (first time only)",
   form_t:"Register your interest",
   form_b:"Send request",
   form_n:"When you press Send request, your details go to our email via FormSubmit, then WhatsApp opens with a ready message for you to confirm yourself. We use your details only to reply to your request, and we send offers only if you opted in above. See our <a href='privacy.html'>Privacy Policy</a>.",
@@ -97,7 +91,53 @@ var T={en:{n_features:"Features",
   o1:"Cafe",
   o2:"Restaurant",
   o3:"Cafe and restaurant",
-  o4:"Other"}};
+  o4:"Other",
+  l_project:"Project you want to try",
+  op0:"Choose a project",
+  op1:"AQLNAUT Dine (restaurants and cafes)",
+  op2:"Another project or a new idea",
+  e_proj:"Choose the project you want to try",
+  n_about:"About",
+  n_projects:"Projects",
+  eyebrow:"AQLNAUT — Egyptian software company",
+  h1:"We build systems<br>that run your business.",
+  lead:"Calm, fast, Arabic-first software for real businesses. We keep building new projects.",
+  cta1:"Our projects",
+  cta2:"Contact us",
+  k1:"year founded",
+  k2:"Arabic and English",
+  k3:"project live",
+  k4:"Tanta, Egypt",
+  kick_ab:"About us",
+  h_about:"A software company that starts from your need",
+  about_d:"AQLNAUT is an Egyptian software company from Tanta. We build simple, fast systems that run real businesses, Arabic from the first line, with a calm experience that needs no long training.",
+  v1t:"Arabic from the ground up",
+  v1d:"Fully Arabic interfaces with English for those who need it, not a ready-made translation.",
+  v2t:"Calm and fast",
+  v2d:"A clear screen for every role, and every step in as few taps as possible.",
+  v3t:"Runs at your place",
+  v3d:"Runs on your own local network, and your data stays with you.",
+  v3t:"Your data stays with you",
+  dine_h:"Venue details (AQLNAUT Dine)",
+  kick_pj:"Our projects",
+  h_projects:"What we build",
+  pj1_tag:"First project · Live",
+  pj1_t:"AQLNAUT Dine",
+  pj1_s:"Cafe and restaurant management system",
+  pj1_d:"Guest QR ordering per table, kitchen and bar screens, cashier and invoices, stock and recipes, reservations and delivery, and profit reports. Runs on your venue's local network.",
+  pj1_b1:"Request a demo",
+  pj1_b2:"See the screens",
+  pj2_tag:"Coming soon",
+  pj2_t:"A new project in the works",
+  pj2_d:"We are working on a new project and will announce it here.",
+  kick_f:"AQLNAUT Dine",
+  h_features:"Everything your venue needs, none of the clutter",
+  kick_s:"AQLNAUT Dine, inside",
+  kick_h:"AQLNAUT Dine · Getting started",
+  h_contact:"Let us talk about your project",
+  contact_d:"Choose the project and send your details. We will show you a trial, or hear your idea.",
+  form_s:"Choose the project, fill in your details and we will get back to you soon.",
+  foot_tag:"An Egyptian software company. We build Arabic systems that run businesses."}};
 var ar={};document.querySelectorAll("[data-i18n]").forEach(function(e){ar[e.dataset.i18n]=e.innerHTML});document.querySelectorAll("[data-o]").forEach(function(e){ar[e.dataset.o]=e.textContent});T.ar=ar;
 function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
 document.querySelectorAll("[data-i18n]").forEach(function(e){e.innerHTML=T[l][e.dataset.i18n]});
@@ -119,52 +159,25 @@ if(tilt&&!rm)addEventListener("scroll",function(){var p=Math.min(scrollY/500,1);
 /* footer icons */
 (function(){var w=document.getElementById("s-wa");w.href="https://wa.me/"+CONFIG.whatsapp;
 [["s-fb",CONFIG.facebook||CONFIG.social.facebook],["s-ig",CONFIG.social.instagram],["s-tt",CONFIG.social.tiktok]].forEach(function(p){if(p[1]){var el=document.getElementById(p[0]);el.href=p[1];el.hidden=false}})})();
-/* contact form, email, pricing */
+document.querySelectorAll("[data-proj]").forEach(function(b){b.addEventListener("click",function(){var s=document.querySelector("#lead select[name=project]");s.value=b.dataset.proj;s.dispatchEvent(new Event("change"))})});
+/* contact form */
 var adv=document.getElementById("adv");adv.addEventListener("click",function(e){e.preventDefault();var en=document.documentElement.lang=="en";location.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(en?"Hello, I would like to ask about advertising with AQLNAUT.":"مرحبًا، أود الاستفسار عن الإعلان مع AQLNAUT.")});
 (function(){var f=document.getElementById("lead"),th=document.getElementById("thanks");
 function en(){return document.documentElement.lang=="en"}
-function ok(el){var v=el.value.trim();if(el.name=="phone"){return /^(\+?20|0)?1[0125]\d{8}$/.test(v.replace(/[\s-]/g,""))}return el.required?v.length>1:true}
+function dineOn(){return f.elements.project.value=="AQLNAUT Dine"}
+function sync(){var d=document.getElementById("dineF");d.hidden=!dineOn()}
+function ok(el){if(el.closest("#dineF")&&!dineOn())return true;var v=el.value.trim();if(el.name=="project")return v.length>0;if(el.name=="phone"){return /^(\+?20|0)?1[0125]\d{8}$/.test(v.replace(/[\s-]/g,""))}return el.required?v.length>1:true}
 function mark(el){var g=el.closest(".fld");if(!g)return true;var good=ok(el);g.classList.toggle("bad",!good);return good}
-f.querySelectorAll("input,textarea").forEach(function(el){el.addEventListener("blur",function(){if(el.value||el.closest(".fld").classList.contains("bad"))mark(el)});el.addEventListener("input",function(){if(el.closest(".fld").classList.contains("bad"))mark(el)})});
-f.addEventListener("submit",function(e){e.preventDefault();var bad=null;f.querySelectorAll("input").forEach(function(el){if(!mark(el)&&!bad)bad=el});if(bad){bad.focus();return}
+f.querySelectorAll("input,textarea,select[name=project]").forEach(function(el){el.addEventListener("change",function(){mark(el)});el.addEventListener("blur",function(){if(el.value||el.closest(".fld").classList.contains("bad"))mark(el)});el.addEventListener("input",function(){if(el.closest(".fld").classList.contains("bad"))mark(el)})});
+f.elements.project.addEventListener("change",sync);
+f.addEventListener("submit",function(e){e.preventDefault();var bad=null;f.querySelectorAll("input,select[name=project]").forEach(function(el){if(el.closest("#dineF")&&!dineOn())return;if(!mark(el)&&!bad)bad=el});if(bad){bad.focus();return}
  var v=function(n){return f.elements[n].value.trim()};var mk=f.elements.marketing&&f.elements.marketing.checked;
- var m="طلب تسجيل اهتمام - AQLNAUT\nالاسم: "+v("name")+"\nالهاتف: "+v("phone")+"\nالمكان: "+v("venue")+" ("+v("type")+")\nعدد الفروع: "+v("branches")+"\nالمدينة: "+v("city")+(v("msg")?"\nملاحظات: "+v("msg"):"")+(mk?"\nموافق على استقبال العروض التسويقية: نعم":"");
+ var m="طلب تجربة - AQLNAUT\nالمشروع: "+v("project")+"\nالاسم: "+v("name")+"\nالهاتف: "+v("phone")+(dineOn()?"\nالمكان: "+v("venue")+" ("+v("type")+")\nعدد الفروع: "+v("branches")+"\nالمدينة: "+v("city"):"")+(v("msg")?"\nملاحظات: "+v("msg"):"")+(mk?"\nموافق على استقبال العروض التسويقية: نعم":"");
  var url="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m);
- try{fetch("https://formsubmit.co/ajax/"+CONFIG.email,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"AQLNAUT: طلب جديد من "+v("name"),_template:"table",_captcha:"false",name:v("name"),phone:v("phone"),venue:v("venue"),type:v("type"),branches:v("branches"),city:v("city"),notes:v("msg"),marketing_consent:(mk?"نعم Yes":"لا No")})}).catch(function(){})}catch(x){}
+ try{fetch("https://formsubmit.co/ajax/"+CONFIG.email,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"AQLNAUT: طلب تجربة ("+v("project")+") من "+v("name"),project:v("project"),_template:"table",_captcha:"false",name:v("name"),phone:v("phone"),venue:dineOn()?v("venue"):"",type:dineOn()?v("type"):"",branches:dineOn()?v("branches"):"",city:dineOn()?v("city"):"",notes:v("msg"),marketing_consent:(mk?"نعم Yes":"لا No")})}).catch(function(){})}catch(x){}
  document.getElementById("thwa").href=url;f.hidden=true;th.hidden=false;th.scrollIntoView({block:"center",behavior:"smooth"})});
-document.getElementById("again").onclick=function(){f.reset();th.hidden=true;f.hidden=false}})();
+document.getElementById("again").onclick=function(){f.reset();sync();th.hidden=true;f.hidden=false}})();
 if(CONFIG.email){var ml=document.getElementById("mail");ml.href="mailto:"+CONFIG.email;ml.textContent=CONFIG.email;document.getElementById("mailrow").hidden=false}
-var PLANS=[
-{c:"starter",n:["ستارتر","Starter"],i:[["نقطة البيع والفواتير","الطاولات وقائمة QR","تقارير أساسية"],["Cashier and receipts","Tables and QR menu","Basic reports"]]},
-{c:"pro",pop:1,n:["برو","Pro"],i:[["كل مزايا ستارتر","شاشتا المطبخ والبار","المخزون والوصفات","الحجوزات وطلبات التوصيل","العروض والولاء"],["Everything in Starter","Kitchen and bar screens","Stock and recipes","Reservations and delivery orders","Offers and loyalty"]]},
-{c:"business",n:["بزنس","Business"],i:[["كل مزايا برو","مساعدة Aria","دعم بأولوية","إعداد وتدريب"],["Everything in Pro","Aria assistant","Priority support","Setup and training"]]},
-{c:"share",n:["نسبة من المبيعات","Share of sales"],i:[["بدون اشتراك ثابت","تدفع نسبة من مبيعاتك عبر النظام","كل مزايا برو","مناسبة للأماكن الجديدة"],["No fixed subscription","Pay a share of sales made through the system","Everything in Pro","Good for new venues"]]}];
-window.AQ_PERIOD=window.AQ_PERIOD||"m";
-function renderToggle(en){var ps=document.getElementById("plans"),t=document.getElementById("period");if(!t){t=document.createElement("div");t.id="period";t.className="period reveal in";t.setAttribute("role","tablist");ps.parentNode.insertBefore(t,ps)}
-t.innerHTML="<button type='button' data-p='m' role='tab'>"+(en?"Monthly":"شهري")+"</button><button type='button' data-p='y' role='tab'>"+(en?"Yearly":"سنوي")+(window.AQ_MAXSAVE>0?" <i>"+(en?"Save up to ":"وفّر لحد ")+Number(window.AQ_MAXSAVE).toLocaleString(en?"en":"ar-EG")+"%</i>":"")+"</button>";
-[].forEach.call(t.children,function(b){var on=b.getAttribute("data-p")===window.AQ_PERIOD;b.className=on?"on":"";b.setAttribute("aria-selected",on?"true":"false");b.onclick=function(){if(window.AQ_PERIOD===b.getAttribute("data-p"))return;window.AQ_PERIOD=b.getAttribute("data-p");renderPlans();window.dispatchEvent(new Event("aq-period"))}});
-var n=document.getElementById("plans_note_el")||document.querySelector("[data-i18n=plans_note]");if(n)n.textContent=window.AQ_PERIOD==="y"?(en?"Prices are yearly, in Egyptian pounds.":"الأسعار سنوية بالجنيه المصري."):(en?"Prices are monthly, in Egyptian pounds.":"الأسعار شهرية بالجنيه المصري.")}
-window.addEventListener("aq-period-set",function(){renderPlans()});
-function renderPlans(){var en=document.documentElement.lang=="en",k=en?1:0,ps=document.getElementById("plans");ps.innerHTML="";window.AQ_MAXSAVE=Math.max.apply(null,[0].concat(PLANS.map(function(q){return q.dp||0})));renderToggle(en);
-PLANS.forEach(function(p){var d=document.createElement("article");d.className="plan in"+(p.pop?" pop":"");
-var price=p.pr===0?"<p class='price'><b>"+(en?"Free":"مجاني")+"</b></p>":(p.pr?"<p class='price'><b>"+p.pr.toLocaleString(en?"en":"ar-EG")+"</b> "+(en?"EGP / month":"ج / شهر")+"</p>":(p.c&&p.c!=="share"?"<p class='price'><b style='font-size:1.15rem'>"+(en?"Ask for the price":"اسأل عن السعر")+"</b></p>":""));
-if(p.c==="share"&&p.sp){price="<p class='price'><b>"+Number(p.sp).toLocaleString(en?"en":"ar-EG")+"%</b> "+(en?"of sales":"من المبيعات")+"</p>"}
-var Y=window.AQ_PERIOD==="y",hasY=PLANS.some(function(q){return q.py>0}),L=function(n){return Number(n).toLocaleString(en?"en":"ar-EG")};
-if(Y&&p.pr>0){if(p.py>0){price="<p class='price'><b>"+L(p.py)+"</b> "+(en?"EGP / year":"ج / سنة")+(p.dp>0?" <span class='save'>"+(en?"Save ":"وفّر ")+L(p.dp)+"%</span>":"")+"</p><p class='yearly'>"+(en?"instead of ":"بدل ")+L(p.pr*12)+(en?" EGP":" ج")+" ("+L(p.pr)+(en?" EGP / month":" ج / شهر")+")</p>"}else{price+="<p class='yearly'>"+(en?"Yearly price: ask us":"السعر السنوي: اسألنا")+"</p>"}}
-d.innerHTML="<h3>"+p.n[k]+"</h3>"+price+"<ul>"+p.i[k].map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><a class='btn ghost ask' href='https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent((en?"Hello, I would like to ask about the plan: ":"مرحبًا، أود الاستفسار عن باقة: ")+p.n[k])+"'>"+(p.pr>0?(en?"Subscribe":"اشترك الآن"):(p.pr===0?(en?"Get started":"ابدأ الآن"):(en?"Ask for details":"اسأل عن التفاصيل")))+"</a>";
-if(p.c){d.querySelector(".ask").addEventListener("click",function(e){
- var go=function(){var sel=document.getElementById("aq-plan");if(sel&&[].some.call(sel.options,function(o){return o.value==p.c}))sel.value=p.c,sel.dispatchEvent(new Event("change"));document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"})};
- if(!window.AQ_SIGNUP_API)return;e.preventDefault();window.AQ_PENDING_PLAN=p.c;
- if(document.getElementById("aq-form")){go();return}
- /* the form is still loading: go there, and if it never appears (signup closed) fall back to WhatsApp */
- document.getElementById("aq-signup").scrollIntoView({behavior:"smooth",block:"start"});var href=d.querySelector(".ask").href;
- setTimeout(function(){if(document.getElementById("aq-form"))go();else location.href=href},2500)})}
-ps.appendChild(d)})}
-function syncPrices(){PLANS.forEach(function(p){if(p.c==="share")p.sp=window.AQ_SHARE_PCT||""});(window.AQ_LIVE_PLANS||[]).forEach(function(lp){PLANS.forEach(function(p){if(p.c===lp.code&&lp.price_cents>=0)p.pr=lp.price_cents/100;if(p.c===lp.code){p.py=lp.price_yearly_cents>0?lp.price_yearly_cents/100:0;p.dp=lp.discount_pct||0}})});renderPlans()}
-window.addEventListener("aq-plans",syncPrices);if(window.AQ_LIVE_PLANS)syncPrices();
-renderPlans();var _s2=setLang;setLang=function(l){_s2(l);renderPlans()};
-document.getElementById("pricing").hidden=false;document.getElementById("npr").hidden=false;
-
 /* motion v3 */
 (function(){
 var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
