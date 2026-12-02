@@ -2,7 +2,9 @@ window.AQC={
  "v": 1,
  "settings": {},
  "text": {
-  "ar": {},
+  "ar": {
+   "ab1t": "قصتنا كانت حوار "
+  },
   "en": {}
  },
  "projects": [
@@ -100,5 +102,6 @@ window.AQC={
     "option": "Rakaiz"
    }
   }
- ]
+ ],
+ "rev": 1796244324285
 };
