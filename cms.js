@@ -14,7 +14,7 @@ if(sec&&C.projects&&C.projects.length){
   var el=document.createElement("article");el.className="proj reveal";el.dataset.pid=p.id;
   el.innerHTML='<div class="proj-media">'+(p.localhost?'<span class="addr">localhost</span>':'')+im+'</div><div class="proj-body">'
    +'<span class="tag" data-status="'+ea(p.status)+'" data-i18n="'+k+'_tag">'+esc(a.tag)+'</span>'
-   +'<h3 data-i18n="'+k+'_t">'+esc(a.title)+'</h3>'
+   +'<div class="nm"><h3 data-i18n="'+k+'_t">'+esc(a.title)+'</h3>'+(p.mode?'<span class="mode m-'+(p.mode=="online"?"on":"off")+'" dir="ltr">'+(p.mode=="online"?"Online / أونلاين":"Local / محلي")+'</span>':'')+'</div>'
    +'<p class="sub" data-i18n="'+k+'_s">'+esc(a.sub)+'</p>'
    +'<p data-i18n="'+k+'_d">'+esc(a.desc)+'</p>'
    +'<p class="trial"><i></i><span data-i18n="pj1_trial">'+trial+'</span></p>'
