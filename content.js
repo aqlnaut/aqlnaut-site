@@ -11,7 +11,7 @@ window.AQC={
   {
    "id": "dine",
    "status": "live",
-   "localhost": true,
+   "localhost": false,
    "image": "img:dashboard",
    "alt": "لوحة تحكم AQLNAUT Dine: الطاولات والطلبات والمبيعات",
    "chips": [
@@ -27,7 +27,7 @@ window.AQC={
     "tag": "متاح الآن",
     "title": "AQLNAUT Dine",
     "sub": "نظام إدارة الكافيهات والمطاعم",
-    "desc": "طلب الضيف عبر QR، شاشة مطبخ وبار، كاشير وفواتير، مخزون ووصفات، حجوزات وتوصيل. يعمل محليًا على localhost بالعربية والإنجليزية.",
+    "desc": "طلب الضيف عبر QR، شاشة مطبخ وبار، كاشير وفواتير، مخزون ووصفات، حجوزات وتوصيل. يعمل أونلاين بالعربية والإنجليزية.",
     "btn": "ابدأ تجربة مجانية 24 ساعة",
     "option": "AQLNAUT Dine"
    },
@@ -35,10 +35,11 @@ window.AQC={
     "tag": "Available now",
     "title": "AQLNAUT Dine",
     "sub": "Cafe and restaurant management system",
-    "desc": "Guest QR ordering, kitchen and bar screens, cashier and invoices, stock and recipes, reservations and delivery. Runs locally on localhost in Arabic and English.",
+    "desc": "Guest QR ordering, kitchen and bar screens, cashier and invoices, stock and recipes, reservations and delivery. Runs online in Arabic and English.",
     "btn": "Start a free 24-hour trial",
     "option": "AQLNAUT Dine"
-   }
+   },
+   "mode": "online"
   },
   {
    "id": "brick",
@@ -69,7 +70,8 @@ window.AQC={
     "desc": "Projects and contractors, progress claims and payments, supplier invoices and overdue amounts, monthly reports per site, a notification for every change. Runs locally on localhost in Arabic and English.",
     "btn": "Start a free 24-hour trial",
     "option": "AQLNAUT Brick"
-   }
+   },
+   "mode": "local"
   },
   {
    "id": "rakaiz",
@@ -100,8 +102,9 @@ window.AQC={
     "desc": "Buyer, seller and investor sign-up, listings on an interactive map, an admin dashboard, request tracking, statistics by type. Runs locally on localhost in Arabic and English.",
     "btn": "Start a free 24-hour trial",
     "option": "Rakaiz"
-   }
+   },
+   "mode": "local"
   }
  ],
  "rev": 1796244384221
-};
+}
