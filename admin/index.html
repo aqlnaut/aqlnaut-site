@@ -45,6 +45,7 @@ textarea{min-height:84px;resize:vertical}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px}.modal .in{background:#fff;border-radius:24px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px}
 .pv{position:fixed;inset:0;z-index:60;background:#1d1d1f;display:flex;flex-direction:column}.pv .t{display:flex;gap:8px;padding:10px;justify-content:center;align-items:center}.pv .fr{flex:1;display:flex;justify-content:center;padding:0 0 10px;min-height:0}.pv iframe{border:0;background:#fff;border-radius:18px;height:100%;width:390px;max-width:100%}.pv.wide iframe{width:min(1200px,100%)}
 .hist{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.hist div{flex:1;font-size:14px}
+a.btn{text-decoration:none}
 </style>
 </head>
 <body>
@@ -73,11 +74,13 @@ textarea{min-height:84px;resize:vertical}
    <button class="tab on" data-t="projects">المشاريع</button>
    <button class="tab" data-t="texts">النصوص</button>
    <button class="tab" data-t="settings">الإعدادات</button>
+   <button class="tab" data-t="inbox">الرسائل</button>
    <button class="tab" data-t="history">السجل والاسترجاع</button>
   </div>
   <div id="p-projects"></div>
   <div id="p-texts" hidden></div>
   <div id="p-settings" hidden></div>
+  <div id="p-inbox" hidden></div>
   <div id="p-history" hidden></div>
  </div>
  <div class="bar"><button class="btn l" id="pvb">معاينة</button><button class="btn o" id="pub">نشر على الموقع</button></div>
@@ -134,7 +137,7 @@ async function start(){
 function setDirty(d){dirty=d;$("dot").className="dot "+(d?"dirty":"ok");$("st").textContent=d?"تعديلات غير منشورة":"محفوظ"}
 window.addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
 /* ---------- tabs ---------- */
-$("tabs").onclick=function(e){var b=e.target.closest(".tab");if(!b)return;[].forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x==b)});["projects","texts","settings","history"].forEach(function(t){$("p-"+t).hidden=t!=b.dataset.t});if(b.dataset.t=="history")renderHistory()};
+$("tabs").onclick=function(e){var b=e.target.closest(".tab");if(!b)return;[].forEach.call(document.querySelectorAll(".tab"),function(x){x.classList.toggle("on",x==b)});["projects","texts","settings","inbox","history"].forEach(function(t){$("p-"+t).hidden=t!=b.dataset.t});if(b.dataset.t=="history")renderHistory();if(b.dataset.t=="inbox")renderInbox()};
 function renderAll(){renderProjects();renderTexts();renderSettings()}
 /* ---------- projects ---------- */
 var openId=null;
@@ -195,8 +198,32 @@ function renderSettings(){
  var c=el("div",{c:"card"},[el("h3",{t:"روابط التواصل"}),el("p",{c:"hint",t:"اتركه فارغًا ليبقى الافتراضي."}),
   fld("رقم واتساب (أرقام بالصيغة الدولية)",s.whatsapp,function(v){s.whatsapp=v.replace(/\D/g,"")},{ltr:true}),
   fld("رابط فيسبوك",s.facebook,function(v){s.facebook=v.trim()},{ltr:true}),
-  fld("بريد استقبال الطلبات",s.email,function(v){s.email=v.trim()},{ltr:true})]);
+  fld("بريد استقبال الطلبات",s.email,function(v){s.email=v.trim()},{ltr:true}),
+  fld("رابط صندوق الرسائل (يُضاف بعد الإعداد)",s.inboxApi,function(v){s.inboxApi=v.trim()},{ltr:true})]);
  box.appendChild(c)}
+/* ---------- inbox ---------- */
+function ago(t){var d=Math.max(0,Math.round((Date.now()-t)/60000));return d<60?d+" د":d<1440?Math.round(d/60)+" س":Math.round(d/1440)+" يوم"}
+async function renderInbox(){
+ var box=$("p-inbox");box.innerHTML="";var api=((work&&work.settings&&work.settings.inboxApi)||"").replace(/\/$/,"");
+ var c=el("div",{c:"card"},[el("h3",{t:"رسائل الزوار"}),el("p",{c:"hint",t:"الرسائل محفوظة في خادم خاص، ولا يقرأها أحد غيرك. تُحذف تلقائيًا بعد 90 يومًا."})]);box.appendChild(c);
+ if(!api){c.appendChild(el("p",{t:"الصندوق غير متصل بعد. بعد إنشاء الخادم المجاني أضف رابطه في الإعدادات."}));return}
+ var kin=el("input",{type:"password",placeholder:"مفتاح الصندوق",dir:"ltr",value:sessionStorage.aq_ik||""});
+ var go=el("button",{c:"btn o s",t:"عرض الرسائل",onclick:function(){sessionStorage.aq_ik=kin.value;renderInbox()}});
+ c.appendChild(el("div",{style:"display:flex;gap:8px;margin:10px 0"},[kin,go]));
+ if(!sessionStorage.aq_ik)return;
+ var H={Authorization:"Bearer "+sessionStorage.aq_ik};
+ try{var r=await fetch(api+"/list",{headers:H});if(r.status==401||r.status==403){c.appendChild(el("p",{t:"المفتاح غير صحيح."}));return}if(!r.ok)throw 0;var l=(await r.json()).items||[];
+  c.appendChild(el("div",{style:"display:flex;gap:8px;align-items:center;margin-bottom:8px"},[el("span",{c:"hint",t:l.length+" رسالة"}),el("span",{class:"sp",style:"flex:1"}),
+   el("button",{c:"btn l s",t:"حذف الأقدم من 90 يومًا",onclick:async function(){if(!confirm("حذف كل الرسائل الأقدم من 90 يومًا؟"))return;await fetch(api+"/purge",{method:"POST",headers:H});renderInbox()}})]));
+  if(!l.length)c.appendChild(el("p",{t:"لا توجد رسائل."}));
+  l.forEach(function(m){var ct=(m.contact||"").trim(),ph=ct.replace(/[\s-]/g,""),link=null;
+   if(/^(\+?20|0)?1[0125]\d{8}$/.test(ph))link=["رد عبر واتساب","https://wa.me/"+(ph.replace(/^\+?20/,"").replace(/^0/,"")?"20"+ph.replace(/^\+?20/,"").replace(/^0/,""):"")];
+   else if(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ct))link=["رد بالبريد","mailto:"+ct];
+   var row=el("div",{c:"hist",style:"align-items:flex-start"},[el("div",{},[el("div",{t:m.text,style:"white-space:pre-wrap"}),el("div",{c:"hint",t:"منذ "+ago(m.ts)+" · "+(m.lang=="en"?"EN":"عربي")+(ct?" · "+ct:" · بدون وسيلة تواصل")})])]);
+   if(link)row.appendChild(el("a",{c:"btn l s",t:link[0],href:link[1],target:"_blank",rel:"noopener"}));
+   row.appendChild(el("button",{c:"btn l s",t:"حذف",onclick:async function(){if(!confirm("حذف هذه الرسالة نهائيًا؟"))return;await fetch(api+"/m/"+encodeURIComponent(m.id),{method:"DELETE",headers:H});renderInbox()}}));
+   c.appendChild(row)})
+ }catch(e){c.appendChild(el("p",{t:"تعذر الاتصال بالصندوق."}))}}
 /* ---------- history ---------- */
 async function renderHistory(){
  var box=$("p-history");box.innerHTML="";var c=el("div",{c:"card"},[el("h3",{t:"آخر عمليات النشر"}),el("p",{c:"hint",t:"استرجاع نسخة يحمّلها هنا فقط. لن يظهر شيء في الموقع حتى تضغط «نشر»."})]);box.appendChild(c);
